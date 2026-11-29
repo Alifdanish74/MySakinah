@@ -261,7 +261,7 @@ function drawKohasilReceiptPages(data: ReceiptData, refNo: string): void {
   doc.setFontSize(7);
   doc.setTextColor(70, 70, 70);
   drawWrapped(
-    "Permohonan anda telah diterima untuk diproses. Maklumat lengkap ahli dan kebenaran potongan gaji disertakan pada halaman seterusnya.",
+    "Permohonan anda dan kebenaran potongan gaji anda telah diterima untuk diproses. Satu salinan dilampirkan untuk rujukan anda",
     margin,
     y,
     contentWidth,

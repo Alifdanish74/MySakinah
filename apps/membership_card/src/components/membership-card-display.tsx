@@ -60,7 +60,7 @@ export function CardFront({ member }: { member: MemberData }) {
       <div className="flex items-start justify-between gap-2 z-10">
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           <Image
-            src="/membership_card/images/bumijez-logo.png"
+            src="/membership_card/images/crescent-logo.png"
             alt="Logo Bumijez"
             width={48}
             height={48}
@@ -152,7 +152,7 @@ export function CardBack({ member }: { member: MemberData }) {
   const benefitData = getBenefitsByPakej(member.pakej);
 
   return (
-    <div className="relative w-full aspect-[85.6/54] rounded-2xl sm:rounded-3xl bg-[#12151c] border-2 border-amber-500/35 flex flex-col overflow-hidden glass-card-dark card-shine shadow-2xl shadow-amber-500/10">
+    <div className="relative w-full h-full rounded-2xl sm:rounded-3xl bg-[#12151c] border-2 border-amber-500/35 flex flex-col overflow-hidden glass-card-dark card-shine shadow-2xl shadow-amber-500/10">
       {/* Ambient glow blobs */}
       <div className="absolute -top-20 -right-10 w-64 h-40 bg-amber-500/6 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute -bottom-24 -left-12 w-56 h-56 bg-emerald-500/6 rounded-full blur-3xl pointer-events-none" />
@@ -161,7 +161,7 @@ export function CardBack({ member }: { member: MemberData }) {
       <div className="relative z-10 flex items-center justify-between gap-2 px-3 sm:px-4 pt-2 sm:pt-2.5 pb-1.5 border-b border-amber-500/20">
         <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
           <Image
-            src="/membership_card/images/bumijez-logo.png"
+            src="/membership_card/images/crescent-logo.png"
             alt="Logo Bumijez"
             width={36}
             height={36}
@@ -189,7 +189,13 @@ export function CardBack({ member }: { member: MemberData }) {
 
       {benefitData ? (
         /* ── KNOWN PAKEJ: precise benefit table ─────────────────────────── */
-        <div className="relative z-10 px-3 sm:px-4 py-1.5 sm:py-2 space-y-1.5 sm:space-y-2">
+        <div
+          className={`relative z-10 px-3 sm:px-4 ${
+            benefitData.isKeluarga
+              ? "py-1 sm:py-1.5 space-y-1 sm:space-y-1.5"
+              : "py-1.5 sm:py-2 space-y-1.5 sm:space-y-2"
+          }`}
+        >
 
           {/* Section label */}
           <p className="text-[7px] sm:text-[8px] font-black text-slate-400 uppercase tracking-[0.16em]">
@@ -197,7 +203,7 @@ export function CardBack({ member }: { member: MemberData }) {
           </p>
 
           {/* Benefit rows */}
-          <div className="space-y-1">
+          <div className={benefitData.isKeluarga ? "space-y-0.5" : "space-y-1"}>
             {benefitData.isKeluarga ? (
               <>
                 {/* Column headers */}
@@ -235,7 +241,7 @@ export function CardBack({ member }: { member: MemberData }) {
           <div className="h-px bg-white/[0.06]" />
 
           {/* Accident benefit */}
-          <div className="space-y-1">
+          <div className={benefitData.isKeluarga ? "space-y-0.5" : "space-y-1"}>
             <p className="text-[7px] sm:text-[8px] font-black text-slate-400 uppercase tracking-[0.16em]">
               MANFAAT KEMALANGAN
             </p>
@@ -285,7 +291,7 @@ export function CardBack({ member }: { member: MemberData }) {
       )}
 
       {/* Footer */}
-      <div className="relative z-10 mt-auto px-3 sm:px-4 pt-1.5 pb-2 sm:pt-2 sm:pb-2.5 border-t border-amber-500/20">
+      <div className="relative z-10 mt-auto shrink-0 px-3 sm:px-4 pt-1.5 pb-2 sm:pt-2 sm:pb-2.5 border-t border-amber-500/20">
         <p className="text-center text-[6px] sm:text-[7px] text-slate-500 font-semibold uppercase tracking-wide leading-tight">
           SEMUA TEMPOH BAYARAN TERTAKLUK KEPADA TARIKH DOKUMEN LENGKAP DITERIMA
         </p>
@@ -368,7 +374,9 @@ export function MembershipCardDisplay({ member }: MembershipCardDisplayProps) {
               <CardFront member={member} />
             </div>
           ) : (
-            <CardBack member={member} />
+            <div className="w-full aspect-[85.6/54] rounded-2xl sm:rounded-3xl shadow-2xl">
+              <CardBack member={member} />
+            </div>
           )}
         </div>
       </div>
@@ -402,7 +410,7 @@ export function MembershipCardDisplay({ member }: MembershipCardDisplayProps) {
           </div>
 
           {/* Card 2: Back — same dimensions as the front */}
-          <div className="w-full">
+          <div className="w-full aspect-[85.6/54]">
             <CardBack member={member} />
           </div>
         </div>
