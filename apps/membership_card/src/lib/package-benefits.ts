@@ -147,14 +147,36 @@ export const packageBenefitMap: PackageBenefitData[] = [
  * Matches a normalized canonical package name or an explicit alias.
  * Returns null if no match found (unknown/generic pakej).
  */
-export function getBenefitsByPakej(pakej: string): PackageBenefitData | null {
+export function getBenefitsByPakej(pakej: string, isMuslim = true): PackageBenefitData | null {
   if (!pakej) return null;
   const normalized = pakej.toUpperCase().replace(/[^A-Z0-9]+/g, " ").trim();
 
   for (const pkg of packageBenefitMap) {
     for (const name of pkg.names) {
       if (normalized === name.toUpperCase().replace(/[^A-Z0-9]+/g, " ").trim()) {
-        return pkg;
+        if (isMuslim) return pkg;
+
+        return {
+          ...pkg,
+          isMuslim: false,
+          items: pkg.items.map((item) => {
+            if (item.no === 1) {
+              return {
+                ...item,
+                benefit: "BANTUAN TUNAI KEBAJIKAN (24 JAM BERSYARAT)",
+              };
+            }
+            if (item.no === 2) {
+              return {
+                ...item,
+                benefit: "WANG KHAIRAT KEPADA WARIS (SELEPAS 60 HARI)",
+                ahli: "RM 500",
+                pasangan: item.pasangan ? "RM 500" : undefined,
+              };
+            }
+            return item;
+          }),
+        };
       }
     }
   }

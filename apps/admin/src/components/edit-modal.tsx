@@ -5,6 +5,7 @@ import { X, Save, Loader2 } from "lucide-react";
 import type { Submission } from "@/lib/types";
 import { calculateAgeFromIC, formatIC, formatPhone } from "@/lib/utils";
 import { useDialogAccessibility } from "@/lib/use-dialog-accessibility";
+import { HUBUNGAN_WARIS_OPTIONS } from "@sakinah/api-types";
 
 interface EditModalProps {
   submission: Submission;
@@ -36,6 +37,7 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 export function EditModal({ submission, onClose, onSaved, moduleSlug }: EditModalProps) {
   const isAlbarzah = moduleSlug === "albarzah";
   const isBumijez = moduleSlug === "bumijez";
+  const isKohasil = moduleSlug === "kohasil";
   const reduceMotion = useReducedMotion();
   const dialogRef = useDialogAccessibility(true, onClose);
 
@@ -567,10 +569,27 @@ export function EditModal({ submission, onClose, onSaved, moduleSlug }: EditModa
             </Field>
           </div>
 
-          {/* Al-Barzah: Hubungan Waris */}
-          {(isAlbarzah || isBumijez) && (
+          {/* Hubungan Waris */}
+          {(isAlbarzah || isBumijez || isKohasil) && (
             <Field label="Hubungan Waris">
-              {inp("form-input-hubunganWaris", "hubunganWaris", "e.g. ANAK, PASANGAN")}
+              <select
+                id="form-input-hubunganWaris"
+                required={isKohasil}
+                value={fd("hubunganWaris", fd("hubungan_waris"))}
+                onChange={(e) => handleFieldChange("hubunganWaris", e.target.value)}
+                className="form-input"
+              >
+                <option value="">Pilih hubungan</option>
+                {fd("hubunganWaris", fd("hubungan_waris")) &&
+                  !HUBUNGAN_WARIS_OPTIONS.some((option) => option === fd("hubunganWaris", fd("hubungan_waris"))) && (
+                    <option value={fd("hubunganWaris", fd("hubungan_waris"))}>
+                      {fd("hubunganWaris", fd("hubungan_waris"))}
+                    </option>
+                  )}
+                {HUBUNGAN_WARIS_OPTIONS.map((relationship) => (
+                  <option key={relationship} value={relationship}>{relationship}</option>
+                ))}
+              </select>
             </Field>
           )}
 

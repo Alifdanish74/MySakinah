@@ -3,6 +3,7 @@
 import { useState, useRef, useCallback, useEffect } from "react";
 import { ShieldCheck, RotateCw } from "lucide-react";
 import Image from "next/image";
+import { FaStarAndCrescent } from "react-icons/fa";
 import { getBenefitsByPakej } from "@/lib/package-benefits";
 
 export interface MemberData {
@@ -59,14 +60,9 @@ export function CardFront({ member }: { member: MemberData }) {
       {/* Header */}
       <div className="flex items-start justify-between gap-2 z-10">
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-          <Image
-            src="/membership_card/images/crescent-logo.png"
-            alt="Logo Bumijez"
-            width={48}
-            height={48}
-            unoptimized
-            loading="eager"
-            className="w-10 h-10 sm:w-12 sm:h-12 object-contain shrink-0"
+          <FaStarAndCrescent
+            aria-label="Logo Bumijez"
+            className="w-8 h-8 sm:w-9 sm:h-9 text-[#D4AF37] shrink-0"
           />
           <div className="min-w-0">
             <h3 className="text-[13px] sm:text-lg md:text-xl font-black tracking-wide text-amber-400 uppercase leading-tight truncate">
@@ -148,8 +144,8 @@ export function CardFront({ member }: { member: MemberData }) {
 }
 
 // ─── CARD BACK COMPONENT ────────────────────────────────────────────────────
-export function CardBack({ member }: { member: MemberData }) {
-  const benefitData = getBenefitsByPakej(member.pakej);
+export function CardBack({ member, isMuslim = true }: { member: MemberData; isMuslim?: boolean }) {
+  const benefitData = getBenefitsByPakej(member.pakej, isMuslim);
 
   return (
     <div className="relative w-full h-full rounded-2xl sm:rounded-3xl bg-[#12151c] border-2 border-amber-500/35 flex flex-col overflow-hidden glass-card-dark card-shine shadow-2xl shadow-amber-500/10">
@@ -160,21 +156,16 @@ export function CardBack({ member }: { member: MemberData }) {
       {/* Back header */}
       <div className="relative z-10 flex items-center justify-between gap-2 px-3 sm:px-4 pt-2 sm:pt-2.5 pb-1.5 border-b border-amber-500/20">
         <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
-          <Image
-            src="/membership_card/images/crescent-logo.png"
-            alt="Logo Bumijez"
-            width={36}
-            height={36}
-            unoptimized
-            loading="eager"
-            className="w-8 h-8 sm:w-9 sm:h-9 object-contain shrink-0"
+          <FaStarAndCrescent
+            aria-label="Logo Bumijez"
+            className="w-8 h-8 sm:w-9 sm:h-9 text-[#D4AF37] shrink-0"
           />
           <div className="min-w-0">
             <h3 className="text-[10px] sm:text-[12px] font-black text-amber-400 uppercase tracking-wide leading-tight truncate">
               {member.pakej || "SKIM PERLINDUNGAN"}
             </h3>
             <p className="text-[6.5px] sm:text-[8px] font-bold tracking-[0.14em] text-slate-400 uppercase">
-              SENARAI MANFAAT
+              MANFAAT {isMuslim ? "MUSLIM" : "NON-MUSLIM"}
             </p>
           </div>
         </div>
@@ -318,6 +309,7 @@ export function CardBack({ member }: { member: MemberData }) {
 // ─────────────────────────────────────────────────────────────────────────────
 export function MembershipCardDisplay({ member }: MembershipCardDisplayProps) {
   const [shown, setShown] = useState<"front" | "back">("front");
+  const [isMuslim, setIsMuslim] = useState(true);
   const [rotateY, setRotateY] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -375,25 +367,37 @@ export function MembershipCardDisplay({ member }: MembershipCardDisplayProps) {
             </div>
           ) : (
             <div className="w-full aspect-[85.6/54] rounded-2xl sm:rounded-3xl shadow-2xl">
-              <CardBack member={member} />
+              <CardBack member={member} isMuslim={isMuslim} />
             </div>
           )}
         </div>
       </div>
 
-      {/* Flip hint button */}
-      <button
-        type="button"
-        onClick={flip}
-        disabled={isAnimating}
-        aria-pressed={isFlipped}
-        className="no-print inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-800/80 hover:bg-slate-800 border border-slate-700 text-slate-300 text-xs font-medium transition-colors disabled:opacity-60"
-      >
-        <RotateCw
-          className={`w-3.5 h-3.5 text-amber-400 transition-transform duration-500 ${isFlipped ? "rotate-180" : ""}`}
-        />
-        <span>{isFlipped ? "Lihat Depan Kad" : "Lihat Belakang Kad"}</span>
-      </button>
+      <div className="no-print flex flex-wrap items-center justify-center gap-2">
+        <button
+          type="button"
+          onClick={flip}
+          disabled={isAnimating}
+          aria-pressed={isFlipped}
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-800/80 hover:bg-slate-800 border border-slate-700 text-slate-300 text-xs font-medium transition-colors disabled:opacity-60"
+        >
+          <RotateCw
+            className={`w-3.5 h-3.5 text-amber-400 transition-transform duration-500 ${isFlipped ? "rotate-180" : ""}`}
+          />
+          <span>{isFlipped ? "Lihat Depan Kad" : "Lihat Belakang Kad"}</span>
+        </button>
+
+        {isFlipped && (
+          <button
+            type="button"
+            onClick={() => setIsMuslim((current) => !current)}
+            aria-pressed={!isMuslim}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-800/80 hover:bg-slate-800 border border-slate-700 text-slate-300 text-xs font-medium transition-colors"
+          >
+            <span>{isMuslim ? "Lihat Versi Non-Muslim" : "Lihat Versi Muslim"}</span>
+          </button>
+        )}
+      </div>
 
       {/* ====================================================================
           DEDICATED STACKED EXPORT CONTAINER (#exportable-card-area)
@@ -411,7 +415,7 @@ export function MembershipCardDisplay({ member }: MembershipCardDisplayProps) {
 
           {/* Card 2: Back — same dimensions as the front */}
           <div className="w-full aspect-[85.6/54]">
-            <CardBack member={member} />
+            <CardBack member={member} isMuslim={isMuslim} />
           </div>
         </div>
       </div>

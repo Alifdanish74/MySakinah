@@ -31,6 +31,7 @@ export interface ReceiptData {
   ahli: MemberInfo;
   namaWaris: string;
   telefonWaris: string;
+  hubunganWaris?: string;
   statusKeahlian: string;
   members: Record<string, MemberInfo>;
   submittedAt: Date;
@@ -232,7 +233,8 @@ function drawKohasilReceiptPages(data: ReceiptData, refNo: string): void {
   doc.setTextColor(30, 30, 30);
   doc.text(`Nama: ${data.namaWaris.toUpperCase() || "-"}`, margin, y);
   doc.text(`No. Telefon: ${formatPhone(data.telefonWaris) || "-"}`, margin + 100, y);
-  y += 7;
+  doc.text(`Hubungan: ${data.hubunganWaris?.toUpperCase() || "-"}`, margin, y + 5);
+  y += 12;
 
   y = drawSectionTitle("Maklumat Pendaftaran (lampiran)", y);
   const memberDetailsOffset = 55;
@@ -666,7 +668,14 @@ export function generateReceiptPdf(data: ReceiptData): void {
 
   // ── WARIS ─────────────────────────────────────────────────────────
   sectionTitle("B. Maklumat Waris (Penama)");
-  rowPair("Nama Waris", data.namaWaris.toUpperCase(), "No. Telefon Waris", formatPhone(data.telefonWaris), "", "");
+  rowPair(
+    "Nama Waris",
+    data.namaWaris.toUpperCase(),
+    "No. Telefon Waris",
+    formatPhone(data.telefonWaris),
+    "Hubungan Waris",
+    data.hubunganWaris?.toUpperCase() || "-",
+  );
 
   curY += 2;
   addLine();

@@ -42,6 +42,7 @@ const COLS = [
   { label: "NO TELEFON", center: false },
   { label: "NAMA WARIS", center: false },
   { label: "TELEFON WARIS", center: false },
+  { label: "HUBUNGAN WARIS", center: false },
   { label: "ALAMAT", center: false },
   { label: "POSKOD", center: false },
   { label: "NEGERI", center: false },
@@ -254,6 +255,7 @@ function parseReceiptData(value: unknown): ReceiptData | null {
     !isReceiptMember(value.ahli) ||
     typeof value.namaWaris !== "string" ||
     typeof value.telefonWaris !== "string" ||
+    (value.hubunganWaris !== undefined && typeof value.hubunganWaris !== "string") ||
     typeof value.statusKeahlian !== "string" ||
     !isRecord(value.members) ||
     typeof value.submittedAt !== "string" ||
@@ -284,6 +286,7 @@ function parseReceiptData(value: unknown): ReceiptData | null {
     ahli: value.ahli,
     namaWaris: value.namaWaris,
     telefonWaris: value.telefonWaris,
+    hubunganWaris: value.hubunganWaris,
     statusKeahlian: value.statusKeahlian,
     members,
     submittedAt,
@@ -365,6 +368,7 @@ function getAlbarzahReceiptData(
     },
     namaWaris: stringValue("namaWaris", "nama_waris"),
     telefonWaris: stringValue("telefonWaris", "telefon_waris"),
+    hubunganWaris: stringValue("hubunganWaris", "hubungan_waris"),
     statusKeahlian: formattedStatus[submission.status],
     members: {},
     submittedAt,
@@ -744,6 +748,7 @@ export function SubmissionTable({ submissions, canEdit, onRefresh, moduleName, m
       "NO TELEFON",
       "NAMA WARIS",
       "TELEFON WARIS",
+      "HUBUNGAN WARIS",
       "ALAMAT 1",
       "POSKOD",
       "NEGERI",
@@ -768,6 +773,7 @@ export function SubmissionTable({ submissions, canEdit, onRefresh, moduleName, m
       const no_telefon = fd.no_telefon || fd.telefon || fd.phone || "";
       const nama_waris = fd.namaWaris || fd.nama_waris || "";
       const telefon_waris = fd.telefonWaris || fd.telefon_waris || "";
+      const hubungan_waris = fd.hubunganWaris || fd.hubungan_waris || "";
       const alamat1 = fd.alamat1 || fd.alamat || "";
       const alamat2 = fd.alamat2 || "";
       const poskod = getPoskodDisplay(fd) === "N/A" ? "" : getPoskodDisplay(fd);
@@ -798,6 +804,7 @@ export function SubmissionTable({ submissions, canEdit, onRefresh, moduleName, m
           `"${no_telefon}"`,
           `"${nama_waris.replace(/"/g, '""')}"`,
           `"${telefon_waris}"`,
+          `"${hubungan_waris}"`,
           `"${alamat1.replace(/"/g, '""')}"`,
           `"${poskod}"`,
           `"${negeri}"`,
@@ -1468,6 +1475,7 @@ export function SubmissionTable({ submissions, canEdit, onRefresh, moduleName, m
                 const no_ahli = fd.no_ahli || (fd.bukan_anggota ? "BUKAN ANGGOTA" : "N/A");
                 const nama_waris = fd.namaWaris || fd.nama_waris || "N/A";
                 const telefon_waris = formatPhone(fd.telefonWaris || fd.telefon_waris);
+                const hubungan_waris = fd.hubunganWaris || fd.hubungan_waris || "N/A";
                 const utama = fd.utama || nama;
 
                 return (
@@ -1514,6 +1522,9 @@ export function SubmissionTable({ submissions, canEdit, onRefresh, moduleName, m
                     </td>
                     <td style={{ fontFamily: "monospace", color: "var(--color-admin-text-muted)", fontSize: "0.75rem", whiteSpace: "nowrap" }}>
                       {telefon_waris}
+                    </td>
+                    <td style={{ color: "var(--color-admin-text-muted)", whiteSpace: "nowrap" }}>
+                      {hubungan_waris}
                     </td>
                     <td style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", color: "var(--color-admin-text-muted)" }}>
                       {alamatStr}

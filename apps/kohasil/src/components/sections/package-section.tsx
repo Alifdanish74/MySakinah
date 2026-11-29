@@ -1,11 +1,12 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle2, Star, X, Info, Phone, Send, Loader2, Sparkles, UserCheck, ArrowLeft, FileText } from "lucide-react";
 import { BiMaleFemale } from "react-icons/bi";
 import { FaMale, FaFemale } from "react-icons/fa";
+import { HUBUNGAN_WARIS_OPTIONS } from "@sakinah/api-types";
 import { SECTION_IDS, BRAND } from "@/lib/constants";
 import { ResponsiveContainer } from "@sakinah/ui";
 import { SectionHeading } from "@sakinah/ui";
@@ -603,6 +604,7 @@ export function PackageSection({ onPackageSelect }: PackageSectionProps) {
 
   // Form modal steps: member details, salary deduction authorization, final declaration
   const [formStep, setFormStep] = useState<"form" | "authorization" | "declaration">("form");
+  const formContentRef = useRef<HTMLDivElement>(null);
   const [declarationAgreed, setDeclarationAgreed] = useState(false);
   const [potonganGajiData, setPotonganGajiData] = useState({
     noGaji: "",
@@ -632,6 +634,7 @@ export function PackageSection({ onPackageSelect }: PackageSectionProps) {
   const [warisData, setWarisData] = useState({
     namaWaris: "",
     telefonWaris: "",
+    hubunganWaris: "",
     statusKeahlian: "ahli" as "ahli" | "bukan_ahli",
   });
 
@@ -639,6 +642,10 @@ export function PackageSection({ onPackageSelect }: PackageSectionProps) {
   const [errorMessage, setErrorMessage] = useState("");
   const [submittedReceipt, setSubmittedReceipt] = useState<ReceiptData | null>(null);
   const [receiptDownloadError, setReceiptDownloadError] = useState("");
+
+  useEffect(() => {
+    formContentRef.current?.scrollTo({ top: 0 });
+  }, [formStep]);
 
   const handleReceiptDownload = () => {
     if (!submittedReceipt) return;
@@ -777,6 +784,7 @@ export function PackageSection({ onPackageSelect }: PackageSectionProps) {
     setWarisData({
       namaWaris: "",
       telefonWaris: "",
+      hubunganWaris: "",
       statusKeahlian: "ahli",
     });
     onPackageSelect?.(pkg.name);
@@ -894,7 +902,8 @@ export function PackageSection({ onPackageSelect }: PackageSectionProps) {
       !ahli.alamat3.trim() ||
       !ahli.negeri.trim() ||
       !warisData.namaWaris.trim() ||
-      !warisData.telefonWaris.trim()
+      !warisData.telefonWaris.trim() ||
+      !warisData.hubunganWaris
     ) {
       setActiveMemberTab("ahli");
       setErrorMessage("Sila lengkapkan semua ruangan bertanda * untuk Ahli & Waris.");
@@ -1008,6 +1017,7 @@ export function PackageSection({ onPackageSelect }: PackageSectionProps) {
         },
         namaWaris: warisData.namaWaris,
         telefonWaris: sanitizedWarisTelefon || "",
+        hubunganWaris: warisData.hubunganWaris,
         statusKeahlian: warisData.statusKeahlian === "ahli" ? "Ahli" : "Bukan Ahli",
         members: sanitizedMembers,
         submittedAt,
@@ -1034,6 +1044,7 @@ export function PackageSection({ onPackageSelect }: PackageSectionProps) {
           negeri: ahli.negeri,
           namaWaris: warisData.namaWaris,
           telefonWaris: sanitizedWarisTelefon,
+          hubunganWaris: warisData.hubunganWaris,
           statusKeahlian: warisData.statusKeahlian === "ahli" ? "Ahli" : "Bukan Ahli",
           noAhli: potonganGajiData.noAnggotaKohasil,
           potonganGaji: potonganGajiData,
@@ -1608,7 +1619,7 @@ export function PackageSection({ onPackageSelect }: PackageSectionProps) {
                 </div>
 
                 {/* Modal Content Body - Scrollable */}
-                <div className="p-5 sm:p-6 overflow-y-auto flex-1">
+                <div ref={formContentRef} className="p-5 sm:p-6 overflow-y-auto flex-1">
                   {(() => {
                     const memberTabs = getTabsForCurrentPackage();
                     const currentTabObj = memberTabs.find((t) => t.id === activeMemberTab) || memberTabs[0];
@@ -2379,6 +2390,24 @@ export function PackageSection({ onPackageSelect }: PackageSectionProps) {
                                     placeholder=" 012-3456789"
                                     className="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm outline-none focus:border-green-800 focus:ring-2 focus:ring-green-800/20 transition-all text-slate-800"
                                   />
+                                </div>
+                                <div className="sm:col-span-2">
+                                  <label htmlFor="modal-hubunganWaris" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">
+                                    Hubungan Waris <span className="text-red-500">*</span>
+                                  </label>
+                                  <select
+                                    id="modal-hubunganWaris"
+                                    required
+                                    value={warisData.hubunganWaris}
+                                    onChange={(e) => setWarisData({ ...warisData, hubunganWaris: e.target.value })}
+                                    className="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm outline-none focus:border-green-800 focus:ring-2 focus:ring-green-800/20 transition-all text-slate-800 bg-white"
+                                    aria-label="Hubungan waris"
+                                  >
+                                    <option value="">Pilih Hubungan</option>
+                                    {HUBUNGAN_WARIS_OPTIONS.map((relationship) => (
+                                      <option key={relationship} value={relationship}>{relationship}</option>
+                                    ))}
+                                  </select>
                                 </div>
                               </div>
                             </div>

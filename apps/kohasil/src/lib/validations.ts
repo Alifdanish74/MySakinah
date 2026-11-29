@@ -1,5 +1,6 @@
 // File: src/lib/validations.ts
 import { z } from "zod";
+import { HUBUNGAN_WARIS_OPTIONS } from "@sakinah/api-types";
 
 const receiptMemberSchema = z.object({
   nama: z.string(),
@@ -41,6 +42,7 @@ const receiptDataSchema = z.object({
   ahli: receiptMemberSchema,
   namaWaris: z.string(),
   telefonWaris: z.string(),
+  hubunganWaris: z.string().optional(),
   statusKeahlian: z.string(),
   members: z.record(z.string(), receiptMemberSchema),
   submittedAt: z.iso.datetime(),
@@ -81,6 +83,7 @@ export const enquirySchema = z.object({
     (val) => (typeof val === "string" ? val.replace(/[\s-]/g, "") : val),
     z.string().optional()
   ),
+  hubunganWaris: z.enum(HUBUNGAN_WARIS_OPTIONS),
   statusKeahlian: z.string().optional(),
   noAhli: z.string().optional(),
   pakej: z.string().min(1, "Sila pilih pakej yang diminati"),
