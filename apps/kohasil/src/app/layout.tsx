@@ -35,7 +35,7 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "https://kohasil.mysakinah.com"
+    process.env.NEXT_PUBLIC_SITE_URL || "https://www.mysakinahpro.com.my"
   ),
   title: "KOHASiL Raudhah — Skim Pengurusan Jenazah & Khairat Kematian 24 Jam",
   description:
@@ -56,14 +56,14 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "ms_MY",
-    url: "/",
+    url: "/kohasil",
     siteName: "KOHASiL Raudhah",
     title: "KOHASiL Raudhah — Perlindungan Ketenangan Sekeluarga",
     description:
       "Skim bantuan pengurusan jenazah 24 jam & khairat kematian Patuh Syariah khas untuk ahli KOHASiL dan keluarga.",
     images: [
       {
-        url: "https://kohasil.mysakinah.com/assets/kohasil-raudhah-og-image.png",
+        url: "https://www.mysakinahpro.com.my/kohasil/assets/kohasil-raudhah-og-image.jpg",
         width: 1731,
         height: 909,
         alt: "KOHASiL Raudhah — Skim Pengurusan Jenazah 24 Jam",
@@ -75,7 +75,7 @@ export const metadata: Metadata = {
     title: "KOHASiL Raudhah — Skim Pengurusan Jenazah & Khairat Kematian",
     description:
       "Perlindungan pengurusan jenazah 24 jam Patuh Syariah untuk warga LHDNM dan keluarga.",
-    images: ["https://kohasil.mysakinah.com/assets/Kohasil%20RaudhahLinkPreview.png"],
+    images: ["https://www.mysakinahpro.com.my/kohasil/assets/kohasil-raudhah-og-image.jpg"],
   },
 };
 
