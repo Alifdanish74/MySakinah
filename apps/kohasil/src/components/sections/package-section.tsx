@@ -196,7 +196,7 @@ const keluargaPackages: PackageDetail[] = [
       accidentAhli: "5000",
       accidentPasangan: "5000",
       totalAccident: "Ahli: 5000 + 5000 : 10000 | Pasangan: 5000 + 5000 : 10000",
-      childBenefit: "Tunai RM 1,200 seorang untuk 2 orang anak berdaftar (1 - 17 tahun)",
+      childBenefit: "Manfaat Untuk 2 Orang Anak Berdaftar : Pen. Jenazah Lengkap / Tunai RM1,200 (24 jam bersyarat)",
     },
     modalData_nonmuslim: {
       totalNormalDeath: "RM 5,000 (Ahli) + RM 5,000 (Pasangan)",
@@ -210,7 +210,7 @@ const keluargaPackages: PackageDetail[] = [
       accidentAhli: "5000",
       accidentPasangan: "5000",
       totalAccident: "Ahli: 5000 + 5000 : 10000 | Pasangan: 5000 + 5000 : 10000",
-      childBenefit: " Tunai RM 1,200 seorang untuk 2 orang anak berdaftar (1 - 17 tahun)",
+      childBenefit: "Manfaat Untuk 2 Orang Anak Berdaftar : Bantuan Tunai Kebajikan RM1,200 (24 jam bersyarat)",
     },
   },
   {
@@ -240,7 +240,7 @@ const keluargaPackages: PackageDetail[] = [
       accidentAhli: "10000",
       accidentPasangan: "10000",
       totalAccident: "Ahli: 7000 + 10000 : 17000 | Pasangan: 7000 + 10000 : 17000",
-      childBenefit: " Tunai RM 1,200 seorang untuk 3 orang anak berdaftar (1 - 17 tahun)",
+      childBenefit: "Manfaat Untuk 3 Orang Anak Berdaftar : Pen. Jenazah Lengkap / Tunai RM1,200 (24 jam bersyarat)",
     },
     modalData_nonmuslim: {
       totalNormalDeath: "RM 7,000 (Ahli) + RM 7,000 (Pasangan)",
@@ -254,7 +254,7 @@ const keluargaPackages: PackageDetail[] = [
       accidentAhli: "10000",
       accidentPasangan: "10000",
       totalAccident: "Ahli: 7000 + 10000 : 17000 | Pasangan: 7000 + 10000 : 17000",
-      childBenefit: " Tunai RM 1,200 seorang untuk 3 orang anak berdaftar (1 - 17 tahun)",
+      childBenefit: "Manfaat Untuk 3 Orang Anak Berdaftar : Bantuan Tunai Kebajikan RM1,200 (24 jam bersyarat)",
     }
   },
   {
@@ -284,7 +284,7 @@ const keluargaPackages: PackageDetail[] = [
       accidentAhli: "15000",
       accidentPasangan: "15000",
       totalAccident: "Ahli: 9000 + 15000 : 24000 | Pasangan: 9000 + 15000 : 24000",
-      childBenefit: " Tunai RM 1,200 seorang untuk 5 orang anak berdaftar (1 - 17 tahun)",
+      childBenefit: "Manfaat Untuk 5 Orang Anak Berdaftar : Pen. Jenazah Lengkap / Tunai RM1,200 (24 jam bersyarat)",
     },
     modalData_nonmuslim: {
       totalNormalDeath: "RM 9,000 (Ahli) + RM 9,000 (Pasangan)",
@@ -298,7 +298,7 @@ const keluargaPackages: PackageDetail[] = [
       accidentAhli: "15000",
       accidentPasangan: "15000",
       totalAccident: "Ahli: 9000 + 15000 : 24000 | Pasangan: 9000 + 15000 : 24000",
-      childBenefit: " Tunai RM 1,200 seorang untuk 5 orang anak berdaftar (1 - 17 tahun)",
+      childBenefit: "Manfaat Untuk 5 Orang Anak Berdaftar : Bantuan Tunai Kebajikan RM1,200 (24 jam bersyarat)",
     }
   }
 ];
@@ -1513,7 +1513,7 @@ export function PackageSection({ onPackageSelect }: PackageSectionProps) {
                         {
                           currentModalData.childBenefit && (
                             <div>
-                              <p>2. Manfaat Pakej Anak: <br /> </p>
+                              <p>2. Manfaat Pakej Anak (1-17 Tahun): <br /> </p>
                               <p>{currentModalData.childBenefit}</p>
                             </div>
                           )
