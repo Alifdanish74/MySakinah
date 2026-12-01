@@ -382,7 +382,7 @@ export async function POST(req: Request) {
           nama: identity.name.toUpperCase(),
           ic: formattedIC(identity.ic),
           noAhli: memberNumber,
-          pakej: firstString(receiptData.packageName, formData.pakej) || "Skim Perlindungan Sakinah",
+          pakej: firstString(formData.pakej, receiptData.packageName) || "Skim Perlindungan Sakinah",
           skim: firstString(submission.module_display_name) || "MySakinah Pro",
           status: firstString(submission.status).toLowerCase() || "baru",
           tarikhDaftar: registeredDate,
