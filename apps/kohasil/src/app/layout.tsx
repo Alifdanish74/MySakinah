@@ -63,7 +63,7 @@ export const metadata: Metadata = {
       "Skim bantuan pengurusan jenazah 24 jam & khairat kematian Patuh Syariah khas untuk ahli KOHASiL dan keluarga.",
     images: [
       {
-        url: "https://kohasil.mysakinah.com/assets/Kohasil%20RaudhahLinkPreview.png",
+        url: "https://kohasil.mysakinah.com/assets/kohasil-raudhah-og-image.png",
         width: 1731,
         height: 909,
         alt: "KOHASiL Raudhah — Skim Pengurusan Jenazah 24 Jam",
