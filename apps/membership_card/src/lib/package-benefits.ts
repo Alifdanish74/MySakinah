@@ -98,7 +98,8 @@ export const packageBenefitMap: PackageBenefitData[] = [
     ],
     accidentBenefit: "MENINGGAL / KECACATAN KEKAL AKI. KEMALANGAN (SELEPAS 180 HARI)",
     totalAccident: "RM 5,000 (Ahli) + RM 5,000 (Pasangan)",
-    childBenefit: "TUNAI RM 1,200 SEORANG UNTUK 2 ANAK BERDAFTAR (1-17 TAHUN)",
+    // childBenefit: "TUNAI RM 1,200 SEORANG UNTUK 2 ANAK BERDAFTAR (1-17 TAHUN)",
+    childBenefit:     "MANFAAT UNTUK 2 ORANG ANAK BERDAFTAR : PEN. JENAZAH LENGKAP / TUNAI RM1,200 (24 JAM BERSYARAT)",
   },
 
   // ──────────────────────────────────────────────────────────────────────────
@@ -118,7 +119,7 @@ export const packageBenefitMap: PackageBenefitData[] = [
     ],
     accidentBenefit: "MENINGGAL / KECACATAN KEKAL AKI. KEMALANGAN (SELEPAS 180 HARI)",
     totalAccident: "RM 10,000 (Ahli) + RM 10,000 (Pasangan)",
-    childBenefit: "TUNAI RM 1,200 SEORANG UNTUK 3 ANAK BERDAFTAR (1-17 TAHUN)",
+    childBenefit:     "MANFAAT UNTUK 3 ORANG ANAK BERDAFTAR : PEN. JENAZAH LENGKAP / TUNAI RM1,200 (24 JAM BERSYARAT)",
   },
 
   // ──────────────────────────────────────────────────────────────────────────
@@ -138,7 +139,7 @@ export const packageBenefitMap: PackageBenefitData[] = [
     ],
     accidentBenefit: "MENINGGAL / KECACATAN KEKAL AKI. KEMALANGAN (SELEPAS 180 HARI)",
     totalAccident: "RM 15,000 (Ahli) + RM 15,000 (Pasangan)",
-    childBenefit: "TUNAI RM 1,200 SEORANG UNTUK 5 ANAK BERDAFTAR (1-17 TAHUN)",
+    childBenefit:     "MANFAAT UNTUK 5 ORANG ANAK BERDAFTAR : PEN. JENAZAH LENGKAP / TUNAI RM1,200 (24 JAM BERSYARAT)",
   },
 ];
 
@@ -159,6 +160,10 @@ export function getBenefitsByPakej(pakej: string, isMuslim = true): PackageBenef
         return {
           ...pkg,
           isMuslim: false,
+          childBenefit: pkg.childBenefit?.replace(
+            "PEN. JENAZAH LENGKAP / TUNAI",
+            "BANTUAN TUNAI KEBAJIKAN",
+          ),
           items: pkg.items.map((item) => {
             if (item.no === 1) {
               return {
