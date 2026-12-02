@@ -60,7 +60,7 @@ export const metadata: Metadata = {
     siteName: "KOHASiL Raudhah",
     title: "KOHASiL Raudhah — Perlindungan Ketenangan Sekeluarga",
     description:
-      "Skim bantuan pengurusan jenazah 24 jam & khairat kematian Patuh Syariah khas untuk ahli KOHASiL dan keluarga.",
+      "Skim bantuan pengurusan jenazah 24 jam & khairat kematian Patuh Syariah khas untuk ahli KOHASiL dan warga LHDN bersama keluarga tercinta.",
     images: [
       {
         url: "https://www.mysakinahpro.com.my/kohasil/assets/kohasil-raudhah-og-image.jpg",
