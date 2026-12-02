@@ -104,10 +104,10 @@ export function OpeningCover() {
               initial={{ opacity: 0, scale: 0.85 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.5, delay: 0.1 }}
-              className="mb-2 sm:mb-3 lg:mb-4 rounded-xl sm:rounded-2xl bg-white p-2 sm:p-2.5 shadow-md border border-slate-100 flex items-center justify-center"
+              className="mb-2 sm:mb-3 lg:mb-4 rounded-xl sm:rounded-2xl p-2 sm:p-2.5 flex items-center justify-center"
             >
               <img
-                src="/kohasil/images/kohasil_logo.jpg"
+                src="/kohasil/images/kohasil_logo.png"
                 alt="Logo KOHASiL"
                 className="h-15 sm:h-15 lg:h-15 w-auto object-contain"
               />

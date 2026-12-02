@@ -1886,7 +1886,7 @@ export function PackageSection({ onPackageSelect }: PackageSectionProps) {
 
                               <p className="mt-4">Tuan/Puan,</p>
                               <h5 id="salary-authorization-letter" className="my-4 font-bold uppercase">
-                                Kebenaran Potongan Gaji Untuk Skim Kohasil Raudhah Yang Akan Dibayar Oleh Lembaga Hasil Dalam Negeri Malaysia
+                                Kebenaran Potongan Gaji Untuk Skim Khas Bantuan Pengurusan Jenazah Lengkap 24 Jam Patuh Syariah KOHASIL Raudhah Yang Akan Dibayar Oleh Lembaga Hasil Dalam Negeri Malaysia
                               </h5>
 
                               <div className="space-y-1">

@@ -324,7 +324,7 @@ function drawKohasilReceiptPages(data: ReceiptData, refNo: string): void {
   doc.setFont("helvetica", "bold");
   doc.setFontSize(9);
   const purposeHeight = drawWrapped(
-    "KEBENARAN POTONGAN GAJI UNTUK SKIM KHAIRAT KOHASIL RAUDHAH YANG AKAN DIBAYAR OLEH LEMBAGA HASIL DALAM NEGERI MALAYSIA",
+    "KEBENARAN POTONGAN GAJI UNTUK SKIM KHAS BANTUAN PENGURUSAN JENAZAH LENGKAP 24 JAM PATUH SYARIAH KOHASIL RAUDHAH YANG AKAN DIBAYAR OLEH LEMBAGA HASIL DALAM NEGERI MALAYSIA",
     margin,
     y,
     contentWidth,
@@ -337,14 +337,14 @@ function drawKohasilReceiptPages(data: ReceiptData, refNo: string): void {
   drawLabeledValue("Saya", `${data.ahli.nama.toUpperCase()}`, 39);
   drawLabeledValue("No. Kad Pengenalan", `${formatIC(data.ahli.ic)}`, 39);
   drawLabeledValue("No. Gaji", authorization.noGaji, 39);
-  drawLabeledValue("Jabatan/Cawangan", authorization.jabatanCawangan, 39);
   if (data.statusKeahlian !== "Bukan Ahli") {
-    drawLabeledValue("No. Anggota Kohasil", authorization.noAnggotaKohasil, 39);
+    drawLabeledValue("No. Anggota Kohasil (jika ada)", authorization.noAnggotaKohasil, 39);
   }
-  drawLabeledValue("No. Akaun/Nama Bank", `${authorization.noAkaunBank} / ${bankName}`, 39);
+  drawLabeledValue("Jabatan", authorization.jabatanCawangan, 39);
+  drawLabeledValue("No. Akaun Bank", `${authorization.noAkaunBank} / ${bankName}`, 39);
   y += 5;
 
-  const declarationText = `Dengan ini membenarkan pihak tuan memotong gaji bulanan saya sebanyak RM ${monthlyDeduction.toFixed(2)} untuk diri saya / pasangan / anak saya / tambahan ahli keluarga (jika ada) sebagai sumbangan untuk skim Kohasil Raudhah. Saya mengambil maklum, Kos Pengurusan RM 1.00 secara bulanan akan dikenakan sekiranya saya belum menjadi anggota KOHASIL. Ianya akan berterusan sehingga dimaklumkan secara bertulis kepada KOHASIL.`;
+  const declarationText = `Dengan ini membenarkan pihak tuan memotong gaji bulanan saya sebanyak RM ${monthlyDeduction.toFixed(2)} untuk diri saya / pasangan / anak saya / tambahan ahli keluarga (jika ada) sebagai sumbangan untuk Skim Khas Bantuan Pengurusan Jenazah Lengkap 24 Jam Patuh Syariah KOHASIL Raudhah. Saya mengambil maklum, Kos Pengurusan RM 1.00 secara bulanan akan dikenakan sekiranya saya belum menjadi anggota KOHASIL. Ianya akan berterusan sehingga dimaklumkan secara bertulis kepada KOHASIL.`;
   y += drawWrapped(declarationText, margin, y, contentWidth, 8, "justify") + 5;
 
   const nameColumnWidth = contentWidth * 0.62;
