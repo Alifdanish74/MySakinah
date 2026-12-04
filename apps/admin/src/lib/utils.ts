@@ -101,6 +101,34 @@ export function getNegeriDisplay(fd: Record<string, any>): string {
   return "N/A";
 }
 
+export interface KohasilSalaryDeductionData {
+  noGaji: string;
+  jabatanCawangan: string;
+  noAkaunBank: string;
+  namaBank: string;
+}
+
+function objectValue(value: unknown): Record<string, unknown> {
+  return value && typeof value === "object" && !Array.isArray(value)
+    ? value as Record<string, unknown>
+    : {};
+}
+
+export function getKohasilSalaryDeductionData(fd: Record<string, unknown>): KohasilSalaryDeductionData {
+  const receiptAuthorization = objectValue(objectValue(fd.receiptData).salaryDeductionAuthorization);
+  const authorization = { ...receiptAuthorization, ...objectValue(fd.potonganGaji) };
+  const namaBank = authorization.namaBank === "Lain-lain"
+    ? authorization.namaBankLain || authorization.namaBank
+    : authorization.namaBank ?? authorization.namaBankLain;
+
+  return {
+    noGaji: String(authorization.noGaji ?? ""),
+    jabatanCawangan: String(authorization.jabatanCawangan ?? ""),
+    noAkaunBank: String(authorization.noAkaunBank ?? ""),
+    namaBank: String(namaBank ?? ""),
+  };
+}
+
 /**
  * Formats a Malaysian IC / MyKad number as xxxxxx-xx-xxxx.
  * Strips any existing non-digits before formatting.

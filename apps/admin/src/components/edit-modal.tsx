@@ -3,7 +3,13 @@ import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { X, Save, Loader2 } from "lucide-react";
 import type { Submission } from "@/lib/types";
-import { calculateAgeFromIC, formatIC, formatPhone } from "@/lib/utils";
+import {
+  calculateAgeFromIC,
+  formatIC,
+  formatPhone,
+  getKohasilSalaryDeductionData,
+  type KohasilSalaryDeductionData,
+} from "@/lib/utils";
 import { useDialogAccessibility } from "@/lib/use-dialog-accessibility";
 import { HUBUNGAN_WARIS_OPTIONS } from "@sakinah/api-types";
 
@@ -113,6 +119,7 @@ export function EditModal({ submission, onClose, onSaved, moduleSlug }: EditModa
     }
     return rawFd;
   });
+  const kohasilSalaryData = getKohasilSalaryDeductionData(formData);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -129,6 +136,27 @@ export function EditModal({ submission, onClose, onSaved, moduleSlug }: EditModa
           next.umur = computed;
         }
       }
+      return next;
+    });
+  }
+
+  function handleKohasilSalaryFieldChange(key: keyof KohasilSalaryDeductionData, value: string) {
+    setFormData((prev) => {
+      const currentAuthorization = prev.receiptData?.salaryDeductionAuthorization;
+      const authorization = {
+        ...(currentAuthorization && typeof currentAuthorization === "object" ? currentAuthorization : {}),
+        ...(prev.potonganGaji && typeof prev.potonganGaji === "object" ? prev.potonganGaji : {}),
+        [key]: value,
+      };
+      const next: typeof prev = { ...prev, potonganGaji: authorization };
+
+      if (prev.receiptData && typeof prev.receiptData === "object") {
+        next.receiptData = {
+          ...prev.receiptData,
+          salaryDeductionAuthorization: authorization,
+        };
+      }
+
       return next;
     });
   }
@@ -534,7 +562,7 @@ export function EditModal({ submission, onClose, onSaved, moduleSlug }: EditModa
                   </select>
                 </Field>
 
-                <Field label="No Ahli / Anggota">
+                <Field label={isKohasil ? "No Ahli KOHASiL" : "No Ahli / Anggota"}>
                   {inp("form-input-no_ahli", "no_ahli")}
                 </Field>
 
@@ -554,6 +582,50 @@ export function EditModal({ submission, onClose, onSaved, moduleSlug }: EditModa
               <Field label="Utama (Main Contact Name)">
                 {inp("form-input-utama", "utama", "Name of primary registrant")}
               </Field>
+            </>
+          )}
+
+          {isKohasil && (
+            <>
+              <SectionTitle>Maklumat Gaji &amp; Akaun Bank</SectionTitle>
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.75rem" }}>
+                <Field label="No. Gaji">
+                  <input
+                    id="form-input-kohasil-no-gaji"
+                    type="text"
+                    value={kohasilSalaryData.noGaji}
+                    onChange={(e) => handleKohasilSalaryFieldChange("noGaji", e.target.value)}
+                    className="form-input"
+                  />
+                </Field>
+                <Field label="Jabatan">
+                  <input
+                    id="form-input-kohasil-jabatan"
+                    type="text"
+                    value={kohasilSalaryData.jabatanCawangan}
+                    onChange={(e) => handleKohasilSalaryFieldChange("jabatanCawangan", e.target.value)}
+                    className="form-input"
+                  />
+                </Field>
+                <Field label="No. Akaun Bank">
+                  <input
+                    id="form-input-kohasil-no-akaun-bank"
+                    type="text"
+                    value={kohasilSalaryData.noAkaunBank}
+                    onChange={(e) => handleKohasilSalaryFieldChange("noAkaunBank", e.target.value)}
+                    className="form-input"
+                  />
+                </Field>
+                <Field label="Nama Bank">
+                  <input
+                    id="form-input-kohasil-nama-bank"
+                    type="text"
+                    value={kohasilSalaryData.namaBank}
+                    onChange={(e) => handleKohasilSalaryFieldChange("namaBank", e.target.value)}
+                    className="form-input"
+                  />
+                </Field>
+              </div>
             </>
           )}
 

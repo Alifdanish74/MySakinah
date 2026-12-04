@@ -2,14 +2,22 @@
 // File: src/components/submission-table.tsx
 // Data table for listing module submissions aligned with CONTOH EXCEL JEMPUTAN (1).xlsx
 
-import { useState, useRef, useEffect, useMemo } from "react";
+import { useState, useRef, useEffect, useMemo, useTransition } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import type { Submission } from "@/lib/types";
-import { getUmurDisplay, getAlamatDisplay, getPoskodDisplay, getNegeriDisplay, formatIC, formatPhone } from "@/lib/utils";
+import {
+  getUmurDisplay,
+  getAlamatDisplay,
+  getPoskodDisplay,
+  getNegeriDisplay,
+  getKohasilSalaryDeductionData,
+  formatIC,
+  formatPhone,
+} from "@/lib/utils";
 import { EditModal } from "./edit-modal";
 import { DeleteDialog } from "./delete-dialog";
 import { FilterModal, type FilterState, EMPTY_FILTER, countActiveFilters } from "./filter-modal";
-import { Pencil, Trash2, ChevronLeft, ChevronRight, Download, FileSpreadsheet, SlidersHorizontal, X as XIcon, Phone, MessageCircle } from "lucide-react";
+import { Pencil, Trash2, ChevronLeft, ChevronRight, Download, FileSpreadsheet, RefreshCw, SlidersHorizontal, X as XIcon, Phone, MessageCircle } from "lucide-react";
 import { clsx } from "clsx";
 import { useRouter } from "next/navigation";
 import { useDialogAccessibility } from "@/lib/use-dialog-accessibility";
@@ -53,6 +61,21 @@ const COLS = [
   { label: "TEMPOH MANFAAT", center: true },
   { label: "STATUS", center: false },
 ] as const;
+
+const KOHASIL_COLS = [
+  ...COLS.slice(0, 5),
+  { label: "NO GAJI", center: false },
+  { label: "NO AHLI KOHASIL", center: false },
+  { label: "JABATAN", center: false },
+  { label: "NO AKAUN BANK", center: false },
+  { label: "NAMA BANK", center: false },
+  ...COLS.slice(6),
+] as const;
+
+function isKohasilPrimaryCategory(category: unknown): boolean {
+  const normalized = String(category ?? "").trim().toUpperCase();
+  return ["AHLI", "BUKAN AHLI", "BUKAN_AHLI", "BUKAN ANGGOTA"].includes(normalized);
+}
 
 // Al-Barzah specific columnsS
 const ALBARZAH_COLS = [
@@ -378,6 +401,7 @@ function getAlbarzahReceiptData(
 
 export function SubmissionTable({ submissions, canEdit, onRefresh, moduleName, moduleSlug, loadError }: SubmissionTableProps) {
   const router = useRouter();
+  const [isRefreshing, startRefreshTransition] = useTransition();
   const isBumijez = moduleSlug === "bumijez";
   const isAlbarzah = moduleSlug === "albarzah" || isBumijez;
   const isKohasil = moduleSlug === "kohasil";
@@ -391,7 +415,7 @@ export function SubmissionTable({ submissions, canEdit, onRefresh, moduleName, m
         borderLeft: "1px solid var(--color-admin-border)",
         boxShadow: "-6px 0 12px rgba(8, 24, 16, 0.08)",
       };
-  const activeCols = isBumijez ? BUMIJEZ_COLS : isAlbarzah ? ALBARZAH_COLS : COLS;
+  const activeCols = isBumijez ? BUMIJEZ_COLS : isAlbarzah ? ALBARZAH_COLS : isKohasil ? KOHASIL_COLS : COLS;
   const [search, setSearch] = useState("");
   const [filters, setFilters] = useState<FilterState>(EMPTY_FILTER);
   const [filterOpen, setFilterOpen] = useState(false);
@@ -400,6 +424,13 @@ export function SubmissionTable({ submissions, canEdit, onRefresh, moduleName, m
   const [deletingItem, setDeletingItem] = useState<Submission | null>(null);
   const [receiptError, setReceiptError] = useState("");
   const [contactPhone, setContactPhone] = useState<string | null>(null);
+
+  function refreshSubmissions() {
+    startRefreshTransition(async () => {
+      await onRefresh();
+      router.refresh();
+    });
+  }
 
   function handleReceiptDownload(submission: Submission) {
     const receiptData = isAlbarzah
@@ -703,8 +734,22 @@ export function SubmissionTable({ submissions, canEdit, onRefresh, moduleName, m
       }
 
       return true;
+    }).sort((a, b) => {
+      const groupA = familyStyles.get(a.id)?.groupIndex ?? 0;
+      const groupB = familyStyles.get(b.id)?.groupIndex ?? 0;
+      if (groupA !== groupB) return groupA - groupB;
+
+      const noA = String(a.form_data?.no ?? "").trim();
+      const noB = String(b.form_data?.no ?? "").trim();
+      const numberA = Number(noA);
+      const numberB = Number(noB);
+
+      if (Number.isFinite(numberA) && Number.isFinite(numberB)) {
+        return numberA - numberB;
+      }
+      return noA.localeCompare(noB, undefined, { numeric: true, sensitivity: "base" });
     });
-  }, [submissions, search, filters]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [submissions, search, filters, familyStyles]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const paginated = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
@@ -743,7 +788,9 @@ export function SubmissionTable({ submissions, canEdit, onRefresh, moduleName, m
       "UTAMA",
       "TARIKH DAFTAR",
       "STATUS",
-      "NO AHLI",
+      ...(isKohasil
+        ? ["NO GAJI", "NO AHLI KOHASIL", "JABATAN", "NO AKAUN BANK", "NAMA BANK"]
+        : ["NO AHLI"]),
       "IDENTITI",
       "NO TELEFON",
       "NAMA WARIS",
@@ -764,11 +811,13 @@ export function SubmissionTable({ submissions, canEdit, onRefresh, moduleName, m
       const no_kp = fd.no_kp || fd.ic || fd.no_ic || "";
       const umur = getUmurDisplay(fd);
       const kategori = fd.kategori || fd.statusKeahlian || "AHLI";
+      const showKohasilMemberData = isKohasil && isKohasilPrimaryCategory(kategori);
       const pakej = fd.pakej || "";
       const utama = fd.utama || nama;
       const tarikh_daftar = fd.tarikh_daftar || formatDate(s.created_at);
       const status = s.status;
       const no_ahli = fd.no_ahli || "";
+      const kohasilSalaryData = getKohasilSalaryDeductionData(fd);
       const bukan_anggota = fd.bukan_anggota || (no_ahli ? "" : "BUKAN ANGGOTA");
       const no_telefon = fd.no_telefon || fd.telefon || fd.phone || "";
       const nama_waris = fd.namaWaris || fd.nama_waris || "";
@@ -799,7 +848,15 @@ export function SubmissionTable({ submissions, canEdit, onRefresh, moduleName, m
           `"${utama.replace(/"/g, '""')}"`,
           `"${tarikh_daftar}"`,
           `"${status}"`,
-          `"${no_ahli}"`,
+          ...(isKohasil
+            ? [
+                showKohasilMemberData ? kohasilSalaryData.noGaji : "",
+                showKohasilMemberData ? no_ahli : "",
+                showKohasilMemberData ? kohasilSalaryData.jabatanCawangan : "",
+                showKohasilMemberData ? kohasilSalaryData.noAkaunBank : "",
+                showKohasilMemberData ? kohasilSalaryData.namaBank : "",
+              ].map((value) => `"${value.replace(/"/g, '""')}"`)
+            : [`"${no_ahli.replace(/"/g, '""')}"`]),
           `"${bukan_anggota}"`,
           `"${no_telefon}"`,
           `"${nama_waris.replace(/"/g, '""')}"`,
@@ -995,6 +1052,26 @@ export function SubmissionTable({ submissions, canEdit, onRefresh, moduleName, m
             <FileSpreadsheet size={16} aria-hidden="true" style={{ color: "var(--color-admin-accent)" }} />
             <span>Export CSV</span>
             <Download size={14} aria-hidden="true" style={{ opacity: 0.7 }} />
+          </button>
+
+          <button
+            id="refresh-submissions-btn"
+            type="button"
+            onClick={refreshSubmissions}
+            className="btn-ghost"
+            disabled={isRefreshing}
+            aria-label="Refresh submissions"
+            title="Fetch the latest submissions"
+            style={{
+              display: "flex", alignItems: "center", gap: "0.5rem",
+              padding: "0.5rem 1rem",
+              minHeight: 44,
+              borderColor: "var(--color-admin-border-bright)",
+              color: "var(--color-admin-text)",
+            }}
+          >
+            <RefreshCw size={16} aria-hidden="true" className={isRefreshing ? "animate-spin" : undefined} />
+            <span>{isRefreshing ? "Refreshing…" : "Refresh"}</span>
           </button>
 
         </div>
@@ -1472,7 +1549,9 @@ export function SubmissionTable({ submissions, canEdit, onRefresh, moduleName, m
                 // ── Generic modules row ───────────────────────────────────
                 const rowNo = fd.no || ((page - 1) * PAGE_SIZE + i + 1).toString();
                 const kategori = fd.kategori || fd.statusKeahlian || "AHLI";
+                const showKohasilMemberData = isKohasil && isKohasilPrimaryCategory(kategori);
                 const no_ahli = fd.no_ahli || (fd.bukan_anggota ? "BUKAN ANGGOTA" : "N/A");
+                const kohasilSalaryData = getKohasilSalaryDeductionData(fd);
                 const nama_waris = fd.namaWaris || fd.nama_waris || "N/A";
                 const telefon_waris = formatPhone(fd.telefonWaris || fd.telefon_waris);
                 const hubungan_waris = fd.hubunganWaris || fd.hubungan_waris || "N/A";
@@ -1513,9 +1592,22 @@ export function SubmissionTable({ submissions, canEdit, onRefresh, moduleName, m
                         {kategori}
                       </span>
                     </td>
-                    <td style={{ color: no_ahli === "BUKAN ANGGOTA" ? "var(--color-admin-danger)" : "var(--color-admin-text)" }}>
-                      {no_ahli}
-                    </td>
+                    {isKohasil && (
+                      <>
+                        <td>{showKohasilMemberData ? kohasilSalaryData.noGaji || "N/A" : ""}</td>
+                        <td style={{ color: no_ahli === "BUKAN ANGGOTA" ? "var(--color-admin-danger)" : "var(--color-admin-text)" }}>
+                          {showKohasilMemberData ? no_ahli : ""}
+                        </td>
+                        <td>{showKohasilMemberData ? kohasilSalaryData.jabatanCawangan || "N/A" : ""}</td>
+                        <td style={{ fontFamily: "monospace" }}>{showKohasilMemberData ? kohasilSalaryData.noAkaunBank || "N/A" : ""}</td>
+                        <td>{showKohasilMemberData ? kohasilSalaryData.namaBank || "N/A" : ""}</td>
+                      </>
+                    )}
+                    {!isKohasil && (
+                      <td style={{ color: no_ahli === "BUKAN ANGGOTA" ? "var(--color-admin-danger)" : "var(--color-admin-text)" }}>
+                        {no_ahli}
+                      </td>
+                    )}
                     <td>{no_telefon}</td>
                     <td style={{ fontWeight: 500, color: "var(--color-admin-text)", whiteSpace: "nowrap" }}>
                       {nama_waris}
