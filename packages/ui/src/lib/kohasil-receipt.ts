@@ -338,7 +338,7 @@ function drawKohasilReceiptPages(data: ReceiptData, refNo: string): void {
   drawLabeledValue("No. Kad Pengenalan", `${formatIC(data.ahli.ic)}`, 39);
   drawLabeledValue("No. Gaji", authorization.noGaji, 39);
   if (data.statusKeahlian !== "Bukan Ahli") {
-    drawLabeledValue("No. Anggota Kohasil (jika ada)", authorization.noAnggotaKohasil, 39);
+    drawLabeledValue("No. Anggota Kohasil", authorization.noAnggotaKohasil, 39);
   }
   drawLabeledValue("Jabatan", authorization.jabatanCawangan, 39);
   drawLabeledValue("No. Akaun Bank", `${authorization.noAkaunBank} / ${bankName}`, 39);
