@@ -1,13 +1,13 @@
 # MySakinah Admin System (`@sakinah/admin`)
 
-A modern, high-performance, dark-themed admin dashboard for tracking and managing user enquiry form submissions across all MySakinah portal modules (**kohasil**, **kopetro**, **krtb**, **kotamas**, **albarzah**, **bumijez**).
+A modern, high-performance, dark-themed admin dashboard for tracking and managing user enquiry form submissions across all MySakinah portal modules (**kohasil**, **kopetro**, **krtb**, **kotamas**, **albarzah**, **perbekas**, **bumijez**).
 
 ---
 
 ## 🚀 Key Features
 
 1. **Multi-Module Categorization**: Automatically categorizes incoming form entries by module.
-2. **Flexible & Scalable Database Schema**: Single central `submissions` table storing module-specific form responses in a `jsonb` payload. Adding new modules requires **zero code or migration changes**—simply `INSERT` a new row into the `modules` table!
+2. **Flexible & Scalable Database Schema**: Single central `submissions` table storing module-specific form responses in a `jsonb` payload. New modules reuse the same schema; apply a small registry migration to add the module.
 3. **Role-Based Access Control (RBAC)**:
    - **Super Admin**: Access to view, edit, and delete entries across all modules.
    - **Module Editor**: Access to view and edit entries for their assigned module(s).
@@ -34,12 +34,12 @@ A modern, high-performance, dark-themed admin dashboard for tracking and managin
 2. Run the script located in `apps/admin/supabase/schema.sql`.
 
 This creates:
-- `modules` table (seeded with `kohasil`, `kopetro`, `krtb`, `kotamas`, `albarzah`, `bumijez`)
+- `modules` table (seeded with `kohasil`, `kopetro`, `krtb`, `kotamas`, `albarzah`, `bumijez`; PERBEKAS is added by its migration)
 - `submissions` table (with GIN index on `form_data` JSONB)
 - `admin_roles` table (mapping `user_id` -> `role` & `module_id`)
 - Row Level Security (RLS) policies protecting data access based on authenticated user ID and assigned role.
 
-For an existing Supabase project, apply `apps/admin/supabase/migrations/20261122203900_add_bumijez_module.sql` to register Bumijez and enable its receipt sequence, then apply `apps/admin/supabase/migrations/20261125021000_add_membership_card_lookup_rpc.sql` for indexed membership-card lookups.
+For an existing Supabase project, apply `apps/admin/supabase/migrations/20261122203900_add_bumijez_module.sql` to register Bumijez and enable its receipt sequence, `apps/admin/supabase/migrations/20261125021000_add_membership_card_lookup_rpc.sql` for indexed membership-card lookups, and `apps/admin/supabase/migrations/20261206214300_add_perbekas_module.sql` to register PERBEKAS.
 
 The membership-card app calls the lookup RPC with `SUPABASE_SERVICE_ROLE_KEY`. Configure this as a server-only environment variable for that app; do not expose it with a `NEXT_PUBLIC_` prefix.
 
@@ -58,6 +58,9 @@ To grant a user access to a specific module (e.g. `kohasil`):
 INSERT INTO admin_roles (user_id, role, module_id)
 SELECT '<USER_UUID>', 'editor', id FROM modules WHERE slug = 'kohasil';
 ```
+
+After applying the PERBEKAS module migration, use `slug = 'perbekas'` in the
+same query to grant a module editor or viewer access to PERBEKAS submissions.
 
 ---
 
@@ -98,7 +101,7 @@ await fetch("http://localhost:3005/api/submissions", {
   method: "POST",
   headers: { "Content-Type": "application/json" },
   body: JSON.stringify({
-    module_slug: "kohasil", // or "kopetro", "krtb", "kotamas", "albarzah", "bumijez"
+    module_slug: "kohasil", // or "kopetro", "krtb", "kotamas", "albarzah", "perbekas", "bumijez"
     submitted_by: "Ahmad Danish",
     form_data: {
       email: "ahmad@example.com",

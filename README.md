@@ -15,8 +15,9 @@ A **Turborepo** monorepo housing all MySakinahPro customer-facing web applicatio
 | `apps/kotamas` | Kota Mas | Kota Mas staff | 3002 | `/kotamas` |
 | `apps/kopetro` | KOPETRO | PETRONAS staff | 3003 | `/kopetro` |
 | `apps/albarzah` | Albarzah | General public | 3004 | `/albarzah` |
+| `apps/perbekas` | PERBEKAS | PERBEKAS members and families | 3008 | `/perbekas` |
 
-> **Albarzah is different** from the other 4 — it targets the general public with **yearly subscription plans** (RM80/RM120 per year), has no parent-protection section, and posts form data to an admin dashboard ingest endpoint instead of Google Sheets.
+> **PERBEKAS** offers one family registration flow at RM15 per person per year. Applications are recorded in the Admin Dashboard.
 
 ### Shared Packages (`packages/`)
 
@@ -70,6 +71,9 @@ cp apps/kopetro/.env.example apps/kopetro/.env.local
 
 # For Albarzah (admin dashboard ingest)
 cp apps/albarzah/.env.example apps/albarzah/.env.local
+
+# For PERBEKAS (admin dashboard submissions)
+cp apps/perbekas/.env.example apps/perbekas/.env.local
 ```
 
 See the [Environment Variables](#environment-variables) section below for what to fill in.
@@ -86,9 +90,10 @@ npm run dev:krtb       # → http://localhost:3001
 npm run dev:kotamas    # → http://localhost:3002
 npm run dev:kopetro    # → http://localhost:3003
 npm run dev:albarzah   # → http://localhost:3004
+npm run dev:perbekas   # → http://localhost:3008
 ```
 
-### Run all 5 apps simultaneously
+### Run all apps simultaneously
 
 ```bash
 npm run dev
@@ -113,6 +118,7 @@ Turborepo builds all apps in parallel and caches the output. Re-running `npm run
 ```bash
 npx turbo run build --filter=@sakinah/kohasil
 npx turbo run build --filter=@sakinah/albarzah
+npx turbo run build --filter=@sakinah/perbekas
 ```
 
 ---
@@ -146,6 +152,14 @@ INGEST_WEBHOOK_SECRET="your-secret-key-here"
 ```
 
 > 💡 Leave these empty during local development — form submissions will just be logged to the console.
+
+### PERBEKAS
+
+PERBEKAS sends applications to the Admin Dashboard's `perbekas` module. Copy
+`apps/perbekas/.env.example` to `.env.local` and configure `ADMIN_API_URL`.
+For direct Supabase fallback, configure `NEXT_PUBLIC_SUPABASE_URL` and
+`SUPABASE_SERVICE_ROLE_KEY`; keep the service-role key server-only and never
+use a `NEXT_PUBLIC_` prefix for it.
 
 ---
 
@@ -299,6 +313,7 @@ For each app:
 | kotamas | `sakinah-kotamas` |
 | kopetro | `sakinah-kopetro` |
 | albarzah | `sakinah-albarzah` |
+| perbekas | `sakinah-perbekas` |
 
 ### Domain routing
 
@@ -310,6 +325,7 @@ www.MySakinahPro.com/krtb     →  sakinah-krtb.vercel.app
 www.MySakinahPro.com/kotamas  →  sakinah-kotamas.vercel.app
 www.MySakinahPro.com/kopetro  →  sakinah-kopetro.vercel.app
 www.MySakinahPro.com/albarzah →  sakinah-albarzah.vercel.app
+www.mysakinahpro.com.my/perbekas →  sakinah-perbekas.vercel.app
 ```
 
 ---

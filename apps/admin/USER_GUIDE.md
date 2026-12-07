@@ -88,7 +88,7 @@ WHERE slug = 'kopetro';
 
 ### Overview Dashboard (`/`)
 - Displays system activity status and total submission metrics.
-- Shows animated cards for each active module (**KOHASiL Raudhah**, **KOPETRO**, **KRTB**, **KOTAMAS**, **Al-Barzah**, **Bumijez**) with real-time submission counts.
+- Shows animated cards for each active module (**KOHASiL Raudhah**, **KOPETRO**, **KRTB**, **KOTAMAS**, **Al-Barzah**, **PERBEKAS**, **Bumijez**) with real-time submission counts.
 
 ### Submissions Data Table (`/[module]`)
 When you click on any module card (e.g. `/kohasil`), you enter the data management view:
@@ -118,6 +118,9 @@ When you click on any module card (e.g. `/kohasil`), you enter the data manageme
 7. **Downloading a Bumijez receipt**:
    - On the Bumijez submissions page, the row's **Download** button appears for applications in **Terima**, **Proses**, or **Aktif** status.
    - Receipts include the saved Bumijez application snapshot and its Bumijez reference number.
+8. **PERBEKAS applications**:
+   - Each registered participant appears as a separate row; rows from one family share the same application reference and primary applicant.
+   - The PERBEKAS package and per-person fee are fixed in the editor.
 
 ---
 

@@ -42,6 +42,8 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 // ─── component ───────────────────────────────────────────────────────────────
 export function EditModal({ submission, onClose, onSaved, moduleSlug }: EditModalProps) {
   const isAlbarzah = moduleSlug === "albarzah";
+  const isPerbekas = moduleSlug === "perbekas";
+  const isAnnualMemberModule = isAlbarzah || isPerbekas;
   const isBumijez = moduleSlug === "bumijez";
   const isKohasil = moduleSlug === "kohasil";
   const reduceMotion = useReducedMotion();
@@ -98,18 +100,21 @@ export function EditModal({ submission, onClose, onSaved, moduleSlug }: EditModa
 
   const initialDaftarDate = isAlbarzah
     ? toInputDate(submission.form_data?.tarikh_mohon || "")
-    : "";
+    : isPerbekas
+      ? toInputDate(submission.form_data?.tarikh_daftar || "")
+      : "";
   const initialTkStart =
     toInputDate(parseTempoh(submission.tempoh_keahlian)[0]) || initialDaftarDate;
+  const initialManfaatStart = isPerbekas ? initialDaftarDate : addOneMonth(initialDaftarDate);
   const [tkStart, setTkStart] = useState<string>(() => initialTkStart);
   const [tkEnd, setTkEnd] = useState<string>(
-    () => toInputDate(parseTempoh(submission.tempoh_keahlian)[1]) || (isAlbarzah ? addOneYear(initialTkStart) : ""),
+    () => toInputDate(parseTempoh(submission.tempoh_keahlian)[1]) || (isAnnualMemberModule ? addOneYear(initialTkStart) : ""),
   );
   const [tmStart, setTmStart] = useState<string>(
-    () => toInputDate(parseTempoh(submission.tempoh_manfaat)[0]) || addOneMonth(initialDaftarDate),
+    () => toInputDate(parseTempoh(submission.tempoh_manfaat)[0]) || initialManfaatStart,
   );
   const [tmEnd, setTmEnd] = useState<string>(
-    () => toInputDate(parseTempoh(submission.tempoh_manfaat)[1]) || (isAlbarzah ? addOneYear(initialTkStart) : ""),
+    () => toInputDate(parseTempoh(submission.tempoh_manfaat)[1]) || (isAnnualMemberModule ? addOneYear(initialTkStart) : ""),
   );
   const [formData, setFormData] = useState<Record<string, any>>(() => {
     const rawFd = { ...(submission.form_data || {}) };
@@ -162,10 +167,10 @@ export function EditModal({ submission, onClose, onSaved, moduleSlug }: EditModa
   }
 
   function handleDaftarDateChange(value: string) {
-    handleFieldChange("tarikh_mohon", fromInputDate(value));
+    handleFieldChange(isPerbekas ? "tarikh_daftar" : "tarikh_mohon", fromInputDate(value));
     setTkStart(value);
-    setTmStart(addOneMonth(value));
-    if (isAlbarzah) {
+    setTmStart(isPerbekas ? value : addOneMonth(value));
+    if (isAnnualMemberModule) {
       const endDate = addOneYear(value);
       setTkEnd(endDate);
       setTmEnd(endDate);
@@ -174,10 +179,11 @@ export function EditModal({ submission, onClose, onSaved, moduleSlug }: EditModa
 
   function handleTkStartChange(value: string) {
     setTkStart(value);
-    if (isAlbarzah) {
+    if (isAnnualMemberModule) {
       const endDate = addOneYear(value);
       setTkEnd(endDate);
       setTmEnd(endDate);
+      if (isPerbekas) setTmStart(value);
     }
   }
 
@@ -342,7 +348,7 @@ export function EditModal({ submission, onClose, onSaved, moduleSlug }: EditModa
 
 
             {/* Tarikh Daftar is set when the form was submitted */}
-            <Field label="Mohon">
+            <Field label={isPerbekas ? "Tarikh Daftar" : "Mohon"}>
               <input
                 id="form-input-tarikh_daftar"
                 // type="text"
@@ -350,7 +356,9 @@ export function EditModal({ submission, onClose, onSaved, moduleSlug }: EditModa
                 // value={fd("tarikh_daftar")}
                 value={toInputDate(fd("tarikh_daftar"))}
                 // readOnly
-                onChange={(e) => handleFieldChange("tarikh_daftar", fromInputDate(e.target.value))}
+                onChange={(e) => isPerbekas
+                  ? handleDaftarDateChange(e.target.value)
+                  : handleFieldChange("tarikh_daftar", fromInputDate(e.target.value))}
                 className="form-input"
               // style={{ opacity: 0.5, cursor: "not-allowed" }}
               // style={{ opacity: 0.5 }}
@@ -527,7 +535,18 @@ export function EditModal({ submission, onClose, onSaved, moduleSlug }: EditModa
               {phoneInp("form-input-no_telefon", "no_telefon")}
             </Field>
             <Field label="Pakej">
-              {inp("form-input-pakej", "pakej", "e.g. KELUARGA 20")}
+              {isPerbekas ? (
+                <input
+                  id="form-input-pakej"
+                  type="text"
+                  value={fd("pakej", "PERBEKAS RM15 SETAHUN")}
+                  readOnly
+                  aria-readonly="true"
+                  className="form-input"
+                />
+              ) : (
+                inp("form-input-pakej", "pakej", "e.g. KELUARGA 20")
+              )}
             </Field>
           </div>
 
@@ -642,7 +661,7 @@ export function EditModal({ submission, onClose, onSaved, moduleSlug }: EditModa
           </div>
 
           {/* Hubungan Waris */}
-          {(isAlbarzah || isBumijez || isKohasil) && (
+          {(isAlbarzah || isPerbekas || isBumijez || isKohasil) && (
             <Field label="Hubungan Waris">
               <select
                 id="form-input-hubunganWaris"

@@ -81,7 +81,20 @@ export async function PATCH(req: NextRequest, { params }: RouteParams) {
 
     if (status           !== undefined) updates.status           = status;
     if (notes            !== undefined) updates.notes            = notes;
-    if (form_data        !== undefined) updates.form_data        = form_data;
+    if (form_data !== undefined) {
+      if (moduleSlug === "perbekas") {
+        if (!form_data || typeof form_data !== "object" || Array.isArray(form_data)) {
+          return NextResponse.json({ error: "PERBEKAS submission data must be an object" }, { status: 400 });
+        }
+        updates.form_data = {
+          ...form_data,
+          pakej: "PERBEKAS RM15 SETAHUN",
+          yuran_tahunan_per_peserta: "RM 15.00",
+        };
+      } else {
+        updates.form_data = form_data;
+      }
+    }
     if (tempoh_keahlian  !== undefined) updates.tempoh_keahlian  = tempoh_keahlian;
     if (tempoh_manfaat   !== undefined) updates.tempoh_manfaat   = tempoh_manfaat;
 

@@ -53,6 +53,14 @@
       "destination": "https://albarzah.vercel.app/albarzah/$1"
     },
     {
+      "source": "/perbekas",
+      "destination": "https://sakinah-perbekas.vercel.app/perbekas"
+    },
+    {
+      "source": "/perbekas/(.*)",
+      "destination": "https://sakinah-perbekas.vercel.app/perbekas/$1"
+    },
+    {
       "source": "/bumijez",
       "destination": "https://my-sakinah-lime.vercel.app/bumijez"
     },

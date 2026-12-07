@@ -105,6 +105,7 @@ export async function POST(req: NextRequest) {
         kotamas:  { display_name: "KOTAMAS",          icon: "star",      color_from: "#7c3aed", color_to: "#4c1d95" },
         albarzah:        { display_name: "Al-Barzah",        icon: "moon",      color_from: "#047857", color_to: "#064e3b" },
         bumijez:         { display_name: "Bumijez",           icon: "heart",     color_from: "#073b4c", color_to: "#118ab2" },
+        perbekas:        { display_name: "PERBEKAS",          icon: "building2", color_from: "#090943", color_to: "#1e3a8a" },
         membership_card: { display_name: "Kad Keahlian",    icon: "credit-card", color_from: "#eab308", color_to: "#854d0e" },
         "membership-card": { display_name: "Kad Keahlian",  icon: "credit-card", color_from: "#eab308", color_to: "#854d0e" },
       };
@@ -123,7 +124,9 @@ export async function POST(req: NextRequest) {
           display_name: meta.display_name,
           description: module_slug === "bumijez"
             ? "Bantuan pengurusan jenazah lengkap di seluruh negara."
-            : `Skim perlindungan ${meta.display_name}`,
+            : module_slug === "perbekas"
+              ? "Skim pengurusan jenazah PERBEKAS untuk ahli dan keluarga."
+              : `Skim perlindungan ${meta.display_name}`,
           icon: meta.icon,
           color_from: meta.color_from,
           color_to: meta.color_to,
