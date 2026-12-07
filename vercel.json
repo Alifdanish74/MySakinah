@@ -54,11 +54,11 @@
     },
     {
       "source": "/perbekas",
-      "destination": "https://sakinah-perbekas.vercel.app/perbekas"
+      "destination": "my-sakinah-swart.vercel.app/perbekas"
     },
     {
       "source": "/perbekas/(.*)",
-      "destination": "https://sakinah-perbekas.vercel.app/perbekas/$1"
+      "destination": "my-sakinah-swart.vercel.app/perbekas/$1"
     },
     {
       "source": "/bumijez",
