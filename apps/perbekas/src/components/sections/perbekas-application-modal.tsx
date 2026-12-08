@@ -37,10 +37,10 @@ const MALAYSIAN_STATES = [
 ] as const;
 
 const HUBUNGAN_OPTIONS = [
-  "SUAMI", "ISTERI", "AYAH", "IBU",
-  "AYAH MENTUA", "IBU MENTUA", "MENANTU", "ANAK",
-  "ABANG", "KAKAK", "ADIK",
-  "ABANG IPAR", "KAKAK IPAR", "ADIK IPAR",
+  "ABANG",
+  "KAKAK",
+  "ADIK",
+  "KAWAN RAPAT PERBEKAS"
 ] as const;
 
 function formatIC(value: string) {
@@ -67,7 +67,7 @@ function PersonFields({
     <fieldset className="space-y-4 rounded-2xl border bg-white p-4 sm:p-5" style={{ borderColor: "var(--color-brand-border)" }}>
       <legend className="px-1 text-sm font-bold" style={{ color: "var(--color-brand-green)" }}>{title}</legend>
       <div>
-        <label htmlFor={`${id}-nama`} className="mb-1.5 block text-sm font-semibold">Nama penuh <span aria-hidden="true">*</span></label>
+        <label htmlFor={`${id}-nama`} className="mb-1.5 block text-sm font-semibold">Nama Penuh Pemohon <span aria-hidden="true">*</span></label>
         <input
           id={`${id}-nama`}
           name={`${id}-nama`}
@@ -82,7 +82,7 @@ function PersonFields({
         />
       </div>
       <div>
-        <label htmlFor={`${id}-ic`} className="mb-1.5 block text-sm font-semibold">No. kad pengenalan</label>
+        <label htmlFor={`${id}-ic`} className="mb-1.5 block text-sm font-semibold">No. Kad Pengenalan</label>
         <input
           id={`${id}-ic`}
           name={`${id}-ic`}
@@ -95,7 +95,6 @@ function PersonFields({
           maxLength={14}
           className="form-input w-full"
         />
-        <p className="mt-1 text-xs" style={{ color: "var(--color-brand-text-muted)" }}>Boleh dikosongkan jika peserta belum mempunyai kad pengenalan.</p>
       </div>
     </fieldset>
   );
@@ -114,6 +113,7 @@ export function PerbekasApplicationModal({
   const [noAhli, setNoAhli] = useState("");
   const [telefon, setTelefon] = useState("");
   const [alamat, setAlamat] = useState("");
+  const [daerah, setDaerah] = useState("");
   const [poskod, setPoskod] = useState("");
   const [negeri, setNegeri] = useState("");
   const [namaWaris, setNamaWaris] = useState("");
@@ -137,6 +137,7 @@ export function PerbekasApplicationModal({
     setNoAhli("");
     setTelefon("");
     setAlamat("");
+    setDaerah("");
     setPoskod("");
     setNegeri("");
     setNamaWaris("");
@@ -254,6 +255,7 @@ export function PerbekasApplicationModal({
           noAhli,
           telefon,
           alamat,
+          daerah,
           poskod,
           negeri,
           namaWaris,
@@ -349,18 +351,30 @@ export function PerbekasApplicationModal({
                   />
 
                   <section className="space-y-4 rounded-2xl border bg-white p-4 sm:p-5" style={{ borderColor: "var(--color-brand-border)" }} aria-labelledby="contact-title">
-                    <h3 id="contact-title" className="text-sm font-bold" style={{ color: "var(--color-brand-green)" }}>Maklumat untuk dihubungi</h3>
+                    <h3 id="contact-title" className="text-sm font-bold" style={{ color: "var(--color-brand-green)" }}>Maklumat Untuk Dihubungi</h3>
                     <div>
-                      <label htmlFor="perbekas-no-ahli" className="mb-1.5 block text-sm font-semibold">No. ahli PERBEKAS (jika ada)</label>
+                      <label htmlFor="perbekas-no-ahli" className="mb-1.5 block text-sm font-semibold">No. Ahli</label>
                       <input id="perbekas-no-ahli" value={noAhli} onChange={(event) => setNoAhli(event.target.value)} className="form-input w-full" maxLength={50} />
                     </div>
                     <div>
-                      <label htmlFor="perbekas-telefon" className="mb-1.5 block text-sm font-semibold">No. telefon pemohon <span aria-hidden="true">*</span></label>
+                      <label htmlFor="perbekas-telefon" className="mb-1.5 block text-sm font-semibold">No. Telefon Pemohon <span aria-hidden="true">*</span></label>
                       <input id="perbekas-telefon" type="tel" inputMode="tel" autoComplete="tel" value={telefon} onChange={(event) => setTelefon(event.target.value)} className="form-input w-full" minLength={9} maxLength={16} required />
                     </div>
                     <div>
                       <label htmlFor="perbekas-alamat" className="mb-1.5 block text-sm font-semibold">Alamat surat-menyurat</label>
                       <textarea id="perbekas-alamat" value={alamat} onChange={(event) => setAlamat(event.target.value)} className="form-input w-full" rows={2} maxLength={300} />
+                    </div>
+                    <div>
+                      <label htmlFor="perbekas-daerah" className="mb-1.5 block text-sm font-semibold">Daerah / Bandar</label>
+                      <input
+                        id="perbekas-daerah"
+                        type="text"
+                        value={daerah}
+                        onChange={(event) => setDaerah(event.target.value)}
+                        className="form-input w-full"
+                        maxLength={100}
+                        autoComplete="address-level2"
+                      />
                     </div>
                     <div className="grid gap-4 sm:grid-cols-2">
                       <div>
@@ -392,7 +406,7 @@ export function PerbekasApplicationModal({
                   >
                     <div>
                       <h3 id="perbekas-heir-title" className="text-xs font-black uppercase tracking-wider" style={{ color: "var(--color-brand-green)" }}>
-                        Waris di kalangan keluarga
+                        Waris di kalangan keluarga (selain pasangan)
                       </h3>
                       <p className="mt-1 text-xs font-medium text-slate-600">
                         Akan dihubungi sekiranya berlaku kematian.

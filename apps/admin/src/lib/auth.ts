@@ -61,10 +61,24 @@ export async function getUserAuth(): Promise<UserAuth | null> {
       .order("created_at");
     allowedModules = (allModules ?? []) as unknown as AdminModule[];
   } else {
-    // Scoped admin: use joined modules from role rows
+    // Keep assigned modules and expose PERBEKAS as a shared read-only module to admins.
     allowedModules = (roleRows ?? [])
       .filter((r) => r.modules !== null)
       .map((r) => r.modules as unknown as AdminModule);
+
+    if (roleRows?.length) {
+      const { data: perbekasModule, error: perbekasError } = await supabase
+        .from("modules")
+        .select("id, slug, display_name, description, icon, color_from, color_to, created_at")
+        .eq("slug", "perbekas")
+        .maybeSingle();
+
+      if (perbekasError) {
+        console.error("[auth] Error fetching PERBEKAS module:", perbekasError.message);
+      } else if (perbekasModule && !allowedModules.some((module) => module.slug === "perbekas")) {
+        allowedModules.push(perbekasModule as unknown as AdminModule);
+      }
+    }
   }
 
   return {

@@ -48,7 +48,7 @@ export async function POST(request: Request) {
           no_telefon: data.telefon,
           alamat1: data.alamat || "-",
           alamat2: "-",
-          alamat3: "-",
+          alamat3: data.daerah || "-",
           poskod: data.poskod || "-",
           negeri: data.negeri || "-",
           namaWaris: data.namaWaris || "-",

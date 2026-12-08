@@ -39,7 +39,7 @@ This creates:
 - `admin_roles` table (mapping `user_id` -> `role` & `module_id`)
 - Row Level Security (RLS) policies protecting data access based on authenticated user ID and assigned role.
 
-For an existing Supabase project, apply `apps/admin/supabase/migrations/20261122203900_add_bumijez_module.sql` to register Bumijez and enable its receipt sequence, `apps/admin/supabase/migrations/20261125021000_add_membership_card_lookup_rpc.sql` for indexed membership-card lookups, and `apps/admin/supabase/migrations/20261206214300_add_perbekas_module.sql` to register PERBEKAS.
+For an existing Supabase project, apply `apps/admin/supabase/migrations/20261122203900_add_bumijez_module.sql` to register Bumijez and enable its receipt sequence, `apps/admin/supabase/migrations/20261125021000_add_membership_card_lookup_rpc.sql` for indexed membership-card lookups, `apps/admin/supabase/migrations/20261206214300_add_perbekas_module.sql` to register PERBEKAS, `apps/admin/supabase/migrations/20261208225000_allow_admins_perbekas_view.sql` to make PERBEKAS visible and readable to all admin users, and `apps/admin/supabase/migrations/20261208234000_grant_perbekas_access_albarzah.sql` to grant the `albarzah@mysakinahpro.com` account PERBEKAS editor access.
 
 The membership-card app calls the lookup RPC with `SUPABASE_SERVICE_ROLE_KEY`. Configure this as a server-only environment variable for that app; do not expose it with a `NEXT_PUBLIC_` prefix.
 
@@ -59,8 +59,9 @@ INSERT INTO admin_roles (user_id, role, module_id)
 SELECT '<USER_UUID>', 'editor', id FROM modules WHERE slug = 'kohasil';
 ```
 
-After applying the PERBEKAS module migration, use `slug = 'perbekas'` in the
-same query to grant a module editor or viewer access to PERBEKAS submissions.
+All admin users can view PERBEKAS submissions after applying the visibility
+migration. To grant a user edit/delete access, use `slug = 'perbekas'` in the
+same query to assign a module editor role.
 
 ---
 

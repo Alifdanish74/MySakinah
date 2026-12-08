@@ -99,7 +99,13 @@ export async function saveSubmissionToDatabase({
   let adminErrorDetails = "";
 
   // 1. Try sending to Admin API if configured or in dev environment
-  const targetAdminUrl = adminApiUrl || (!isVercel ? "http://localhost:3005" : "");
+  const targetAdminUrl = adminApiUrl || (
+    isVercel
+      ? module_slug === "perbekas"
+        ? "https://www.mysakinahpro.com.my/admin"
+        : ""
+      : "http://localhost:3005"
+  );
 
   if (targetAdminUrl) {
     try {

@@ -22,6 +22,7 @@ export const perbekasEnquirySchema = z.object({
     z.string().regex(/^\d{9,16}$/, "No. telefon tidak sah"),
   ),
   alamat: z.string().trim().max(300).optional().default(""),
+  daerah: z.string().trim().max(100).optional().default(""),
   poskod: z.string().trim().regex(/^\d{0,5}$/, "Poskod tidak sah").optional().default(""),
   negeri: z.string().trim().max(100).optional().default(""),
   namaWaris: z.string().trim().max(100).optional().default(""),
