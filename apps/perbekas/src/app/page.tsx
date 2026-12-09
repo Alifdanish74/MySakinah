@@ -21,7 +21,7 @@ const ASSOCIATION_FACTS = [
     icon: UsersRound,
     title: "Ahli dan keluarga",
     description:
-      "Skim ini dibuka kepada ahli PERBEKAS, seorang pasangan dan anak-anak tanpa had umur.",
+      "Skim ini dibuka kepada ahli PERBEKAS dan PEJASMA, seorang pasangan dan anak-anak tanpa had umur.",
   },
 ];
 
@@ -40,11 +40,11 @@ export default function Home() {
               Ditubuhkan pada tahun 1989
             </p>
             <h1 className="max-w-xl text-3xl font-extrabold leading-tight sm:text-4xl lg:text-5xl">
-              {BRAND.fullName}
+              {BRAND.tagline}
             </h1>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
-              Persatuan untuk bekas pegawai dan anggota Jabatan Kastam Diraja
-              Malaysia serta komuniti ahlinya.
+              Maklumat skim pengurusan jenazah untuk ahli dan keluarga dalam
+              modul bersama {BRAND.tagline}.
             </p>
             <a
               href={`#${SECTION_IDS.pakej}`}
@@ -84,9 +84,10 @@ export default function Home() {
               Menghubungkan ahli dan keluarga
             </h2>
             <p className="mt-3 leading-relaxed" style={{ color: "var(--color-brand-text-muted)" }}>
-              PERBEKAS ditubuhkan pada tahun 1989 oleh bekas pegawai kanan dan
-              pegawai Kastam. Maklumat di bawah merujuk kepada laman rasmi
-              persatuan dan butiran skim yang diberikan.
+              Persatuan Bekas Kastam Malaysia (PERBEKAS) ditubuhkan pada tahun
+              1989 oleh bekas pegawai kanan dan pegawai Kastam. Modul khairat ini
+              turut dibuka kepada ahli Persatuan Bekas Penjawat Awam &amp; Swasta
+              Malaysia (PEJASMA) dan keluarga.
             </p>
           </div>
 

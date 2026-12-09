@@ -36,7 +36,7 @@ export function PerbekasMembershipSection() {
             <div className="mt-7 flex items-center gap-3 border-t border-white/20 pt-5">
               <UsersRound className="h-5 w-5 shrink-0 text-sky-200" aria-hidden="true" />
               <p className="text-sm leading-relaxed text-white/85">
-                Daftarkan ahli utama, seorang pasangan dan anak-anak tanpa had umur.
+                Ahli PERBEKAS dan PEJASMA boleh mendaftar bersama seorang pasangan dan anak-anak tanpa had umur.
               </p>
             </div>
           </div>
@@ -57,7 +57,7 @@ export function PerbekasMembershipSection() {
             <ul className="mt-6 space-y-3">
               {[
                 "Pakej tunggal: RM15 setahun bagi setiap peserta",
-                "Terbuka kepada ahli PERBEKAS, seorang pasangan dan anak-anak",
+                "Terbuka kepada ahli PERBEKAS dan PEJASMA, seorang pasangan dan anak-anak",
                 "Tiada had umur untuk anak-anak",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2.5 text-sm leading-relaxed" style={{ color: "var(--color-brand-text)" }}>

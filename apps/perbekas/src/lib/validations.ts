@@ -16,6 +16,9 @@ export const perbekasEnquirySchema = z.object({
     .trim()
     .optional()
     .refine((value) => !value || value.replace(/\D/g, "").length === 12, "No. kad pengenalan mestilah 12 digit"),
+  organisasiAhli: z.enum(["PERBEKAS", "PEJASMA"], {
+    error: "Sila pilih organisasi keahlian",
+  }),
   noAhli: z.string().trim().max(50).optional().default(""),
   telefon: z.preprocess(
     (value) => typeof value === "string" ? value.replace(/\D/g, "") : value,

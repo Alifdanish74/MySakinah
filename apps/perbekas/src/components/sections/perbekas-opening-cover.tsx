@@ -46,7 +46,7 @@ export function PerbekasOpeningCover() {
         <motion.section
           role="dialog"
           aria-modal="true"
-          aria-label="Pengenalan Khairat Kematian PERBEKAS"
+          aria-label={`Pengenalan Khairat Kematian ${BRAND.tagline}`}
           initial={reduceMotion ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={reduceMotion ? undefined : { opacity: 0, y: "-8%" }}
@@ -87,9 +87,7 @@ export function PerbekasOpeningCover() {
               className="max-w-2xl text-2xl font-black uppercase leading-tight tracking-wide text-white drop-shadow-lg sm:text-3xl md:text-4xl"
             >
               <span className="block text-sky-200">Khairat Kematian</span>
-              <span className="mt-3 block">
-                Persatuan Bekas Kastam Malaysia (PERBEKAS)
-              </span>
+              <span className="mt-3 block">{BRAND.tagline}</span>
             </motion.h1>
             <motion.p
               initial={reduceMotion ? false : { opacity: 0, y: 10 }}
@@ -97,8 +95,9 @@ export function PerbekasOpeningCover() {
               transition={{ ...transition, delay: reduceMotion ? 0 : 0.28 }}
               className="mt-4 max-w-xl text-sm leading-relaxed text-white/85 sm:text-base"
             >
-              {BRAND.tagline}. Yuran khairat RM15 setahun untuk seorang, terbuka
-              kepada ahli dan keluarga.
+              Khairat kematian untuk ahli Persatuan Bekas Kastam Malaysia
+              (PERBEKAS) dan Persatuan Bekas Penjawat Awam &amp; Swasta Malaysia
+              (PEJASMA) serta keluarga. Yuran RM15 setahun seorang.
             </motion.p>
 
             <motion.button

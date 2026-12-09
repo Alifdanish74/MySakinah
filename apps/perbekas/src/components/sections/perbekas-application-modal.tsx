@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { AlertCircle, Check, CheckCircle2, Copy, Download, Loader2, Phone, Plus, Trash2, UsersRound, X } from "lucide-react";
+import { BRAND } from "@/lib/constants";
 import { PERBEKAS_ANNUAL_FEE_PER_PERSON } from "@/lib/pakej";
 
 type PersonDraft = {
@@ -110,6 +111,7 @@ export function PerbekasApplicationModal({
   const reduceMotion = useReducedMotion();
   const dialogRef = useRef<HTMLDivElement>(null);
   const [pemohon, setPemohon] = useState<PersonDraft>({ nama: "", ic: "" });
+  const [organisasiAhli, setOrganisasiAhli] = useState<"PERBEKAS" | "PEJASMA" | "">("");
   const [noAhli, setNoAhli] = useState("");
   const [telefon, setTelefon] = useState("");
   const [alamat, setAlamat] = useState("");
@@ -134,6 +136,7 @@ export function PerbekasApplicationModal({
 
   const resetForm = useCallback(() => {
     setPemohon({ nama: "", ic: "" });
+    setOrganisasiAhli("");
     setNoAhli("");
     setTelefon("");
     setAlamat("");
@@ -252,6 +255,7 @@ export function PerbekasApplicationModal({
         body: JSON.stringify({
           nama: pemohon.nama,
           ic: pemohon.ic,
+          organisasiAhli,
           noAhli,
           telefon,
           alamat,
@@ -310,7 +314,7 @@ export function PerbekasApplicationModal({
           >
             <header className="flex items-start justify-between gap-4 px-5 py-5 text-white sm:px-7" style={{ background: "var(--color-brand-green)" }}>
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.12em] text-white/75">PERBEKAS • RM15 setahun seorang</p>
+                <p className="text-xs font-bold uppercase tracking-[0.12em] text-white/75">{BRAND.tagline} • RM15 setahun seorang</p>
                 <h2 id="perbekas-form-title" className="mt-1 text-xl font-extrabold sm:text-2xl">Borang permohonan</h2>
                 <p className="mt-1 text-sm text-white/80">Isi maklumat ahli dan peserta keluarga.</p>
               </div>
@@ -333,7 +337,7 @@ export function PerbekasApplicationModal({
                   </div>
                   <h3 className="mt-4 text-2xl font-extrabold" style={{ color: "var(--color-brand-green)" }}>Permohonan diterima</h3>
                   <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed" style={{ color: "var(--color-brand-text-muted)" }}>
-                    Permohonan bagi {bilanganPeserta} peserta dengan jumlah yuran tahunan RM{jumlahYuran.toFixed(2)} telah dihantar kepada PERBEKAS.
+                    Permohonan bagi {bilanganPeserta} peserta dengan jumlah yuran tahunan RM{jumlahYuran.toFixed(2)} telah dihantar melalui modul {BRAND.tagline}.
                   </p>
                   {applicationId && <p className="mt-3 text-xs font-semibold" style={{ color: "var(--color-brand-text-muted)" }}>Rujukan: {applicationId}</p>}
                   <p className="mt-5 text-sm" style={{ color: "var(--color-brand-text-muted)" }}>Pihak PERBEKAS akan menghubungi pemohon untuk tindakan lanjut.</p>
@@ -351,7 +355,29 @@ export function PerbekasApplicationModal({
                   />
 
                   <section className="space-y-4 rounded-2xl border bg-white p-4 sm:p-5" style={{ borderColor: "var(--color-brand-border)" }} aria-labelledby="contact-title">
-                    <h3 id="contact-title" className="text-sm font-bold" style={{ color: "var(--color-brand-green)" }}>Maklumat Untuk Dihubungi</h3>
+                    <div>
+                      <fieldset>
+                        <legend className="mb-1.5 text-sm font-semibold">Organisasi keahlian <span aria-hidden="true">*</span></legend>
+                        <p className="mb-2 text-xs" style={{ color: "var(--color-brand-text-muted)" }}>Pilih organisasi tempat anda menjadi ahli.</p>
+                        <div className="flex flex-row flex-wrap gap-4">
+                          {(["PERBEKAS", "PEJASMA"] as const).map((organization) => (
+                            <label key={organization} htmlFor={`organisasi-ahli-${organization.toLowerCase()}`} className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg px-2 text-sm font-medium">
+                              <input
+                                id={`organisasi-ahli-${organization.toLowerCase()}`}
+                                type="radio"
+                                name="organisasi-ahli"
+                                value={organization}
+                                checked={organisasiAhli === organization}
+                                onChange={() => setOrganisasiAhli(organization)}
+                                required
+                                className="h-4 w-4 accent-blue-900"
+                              />
+                              {organization}
+                            </label>
+                          ))}
+                        </div>
+                      </fieldset>
+                    </div>
                     <div>
                       <label htmlFor="perbekas-no-ahli" className="mb-1.5 block text-sm font-semibold">No. Ahli</label>
                       <input id="perbekas-no-ahli" value={noAhli} onChange={(event) => setNoAhli(event.target.value)} className="form-input w-full" maxLength={50} />
@@ -361,7 +387,7 @@ export function PerbekasApplicationModal({
                       <input id="perbekas-telefon" type="tel" inputMode="tel" autoComplete="tel" value={telefon} onChange={(event) => setTelefon(event.target.value)} className="form-input w-full" minLength={9} maxLength={16} required />
                     </div>
                     <div>
-                      <label htmlFor="perbekas-alamat" className="mb-1.5 block text-sm font-semibold">Alamat surat-menyurat</label>
+                      <label htmlFor="perbekas-alamat" className="mb-1.5 block text-sm font-semibold">Alamat Surat Menyurat</label>
                       <textarea id="perbekas-alamat" value={alamat} onChange={(event) => setAlamat(event.target.value)} className="form-input w-full" rows={2} maxLength={300} />
                     </div>
                     <div>
@@ -457,33 +483,56 @@ export function PerbekasApplicationModal({
                     </div>
                   </section>
 
-                  <section className="space-y-4 rounded-2xl border p-4 sm:p-5" style={{ borderColor: "var(--color-brand-border)", background: "var(--color-brand-sage-soft)" }}>
-                    <div className="flex items-start gap-3">
-                      <input
-                        id="daftar-pasangan"
-                        type="checkbox"
-                        checked={daftarPasangan}
-                        onChange={(event) => setDaftarPasangan(event.target.checked)}
-                        className="mt-1 h-4 w-4 accent-blue-900"
-                      />
-                      <label htmlFor="daftar-pasangan" className="text-sm font-semibold leading-relaxed" style={{ color: "var(--color-brand-green)" }}>
-                        Daftarkan pasangan (maksimum seorang)
-                      </label>
+                  <section
+                    aria-labelledby="perbekas-spouse-title"
+                    className="space-y-4 rounded-2xl border p-4 sm:p-5"
+                    style={{ borderColor: "var(--color-brand-border)", background: "var(--color-brand-sage-soft)" }}
+                  >
+                    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                      <div>
+                        <h3 id="perbekas-spouse-title" className="text-sm font-bold" style={{ color: "var(--color-brand-green)" }}>Pasangan Pemohon</h3>
+                        <p className="mt-1 text-xs" style={{ color: "var(--color-brand-text-muted)" }}>Maksimum seorang pasangan.</p>
+                      </div>
+                      {!daftarPasangan && (
+                        <button
+                          type="button"
+                          onClick={() => setDaftarPasangan(true)}
+                          className="inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-full border px-4 py-2 text-sm font-bold transition-colors hover:bg-sky-50 sm:self-auto"
+                          style={{ borderColor: "var(--color-brand-green)", color: "var(--color-brand-green)" }}
+                        >
+                          <Plus className="h-4 w-4" aria-hidden="true" />
+                          Tambah pasangan
+                        </button>
+                      )}
                     </div>
                     {daftarPasangan && (
-                      <PersonFields
-                        id="pasangan"
-                        title="Maklumat pasangan"
-                        person={pasangan}
-                        onChange={(field, value) => updatePerson(pasangan, setPasangan, field, value)}
-                      />
+                      <div className="relative rounded-2xl bg-slate-50 p-3 sm:p-4">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setDaftarPasangan(false);
+                            setPasangan({ nama: "", ic: "" });
+                          }}
+                          className="mb-3 inline-flex min-h-10 items-center gap-2 rounded-lg px-2 text-xs font-semibold text-rose-700 hover:bg-rose-50"
+                          aria-label="Buang maklumat pasangan"
+                        >
+                          <Trash2 className="h-4 w-4" aria-hidden="true" />
+                          Buang pasangan
+                        </button>
+                        <PersonFields
+                          id="pasangan"
+                          title="Maklumat pasangan"
+                          person={pasangan}
+                          onChange={(field, value) => updatePerson(pasangan, setPasangan, field, value)}
+                        />
+                      </div>
                     )}
                   </section>
 
                   <section className="space-y-4 rounded-2xl border p-4 sm:p-5" style={{ borderColor: "var(--color-brand-border)" }}>
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                       <div>
-                        <h3 className="text-sm font-bold" style={{ color: "var(--color-brand-green)" }}>Anak-anak</h3>
+                        <h3 className="text-sm font-bold" style={{ color: "var(--color-brand-green)" }}>Anak-anak Pemohon</h3>
                         <p className="mt-1 text-xs" style={{ color: "var(--color-brand-text-muted)" }}>Bilangan tidak dihadkan; tiada had umur.</p>
                       </div>
                       <button

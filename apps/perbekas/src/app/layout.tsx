@@ -5,6 +5,7 @@ import "./globals.css";
 import { Header } from "@/components/layout/header";
 import { MobileBottomNavigation } from "@/components/layout/mobile-bottom-navigation";
 import { PerbekasFooter } from "@/components/layout/perbekas-footer";
+import { BRAND } from "@/lib/constants";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -20,23 +21,28 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://www.mysakinahpro.com.my/perbekas",
   },
-  title: "KHAIRAT KEMATIAN PERSATUAN BEKAS KASTAM MALAYSIA (PERBEKAS)",
-  description: "Khairat kematian PERBEKAS untuk ahli dan keluarga — RM15 setahun bagi seorang.",
+  title: `Khairat Kematian | ${BRAND.tagline}`,
+  description: `Modul bersama ${BRAND.tagline} untuk maklumat skim khairat kematian — RM15 setahun bagi seorang.`,
   keywords: [
     "PERBEKAS",
+    "PEJASMA",
     "Persatuan Bekas Kastam Malaysia",
+    "Persatuan Bekas Penjawat Awam & Swasta Malaysia",
     "pengurusan jenazah",
     "permohonan keahlian",
   ],
-  authors: [{ name: "Persatuan Bekas Kastam Malaysia" }],
+  authors: [
+    { name: "Persatuan Bekas Kastam Malaysia (PERBEKAS)" },
+    { name: "Persatuan Bekas Penjawat Awam & Swasta Malaysia (PEJASMA)" },
+  ],
   robots: "index, follow",
   openGraph: {
     type: "website",
     locale: "ms_MY",
     url: "https://www.mysakinahpro.com.my/perbekas",
-    siteName: "PERBEKAS",
-    title: "KHAIRAT KEMATIAN PERSATUAN BEKAS KASTAM MALAYSIA (PERBEKAS)",
-    description: "Khairat kematian PERBEKAS untuk ahli dan keluarga — RM15 setahun bagi seorang.",
+    siteName: BRAND.tagline,
+    title: `Khairat Kematian | ${BRAND.tagline}`,
+    description: `Modul bersama ${BRAND.tagline} untuk maklumat skim khairat kematian — RM15 setahun bagi seorang.`,
     images: [
       {
         url: "/perbekas/images/perbekas-hero.png",
@@ -48,8 +54,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "KHAIRAT KEMATIAN PERSATUAN BEKAS KASTAM MALAYSIA (PERBEKAS)",
-    description: "Khairat kematian PERBEKAS untuk ahli dan keluarga — RM15 setahun bagi seorang.",
+    title: `Khairat Kematian | ${BRAND.tagline}`,
+    description: `Modul bersama ${BRAND.tagline} untuk maklumat skim khairat kematian — RM15 setahun bagi seorang.`,
     images: ["/perbekas/images/perbekas-hero.png"],
   },
 };

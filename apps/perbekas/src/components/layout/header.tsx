@@ -22,7 +22,7 @@ export function Header() {
           href={`#${SECTION_IDS.utama}`}
           className="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 rounded-lg"
           style={{ "--tw-ring-color": "var(--color-brand-gold)" } as React.CSSProperties}
-          aria-label="PERBEKAS — kembali ke bahagian utama"
+          aria-label={`${BRAND.tagline} — kembali ke bahagian utama`}
         >
           <Image
             src="/perbekas/images/perbekas-logo.png"
@@ -31,6 +31,9 @@ export function Header() {
             height={30}
             className="h-[30px] w-auto"
           />
+          <span className="text-xs font-bold text-white sm:text-sm">
+            {BRAND.tagline}
+          </span>
         </a>
 
         {/* Desktop Navigation */}

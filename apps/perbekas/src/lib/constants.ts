@@ -3,7 +3,7 @@
 export const BRAND = {
   name: "PERBEKAS",
   fullName: "Persatuan Bekas Kastam Malaysia",
-  tagline: "PERBEKAS",
+  tagline: "PERBEKAS & PEJASMA",
   description: "Persatuan Bekas Kastam Malaysia, ditubuhkan pada tahun 1989.",
   phone: "+603 2935 9365",
   phoneLink: "tel:+60329359365",

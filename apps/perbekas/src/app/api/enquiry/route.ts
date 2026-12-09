@@ -44,6 +44,7 @@ export async function POST(request: Request) {
           no_kp: participant.ic?.replace(/\D/g, "") || "-",
           umur: "-",
           kategori: participant.kategori,
+          organisasi_ahli: data.organisasiAhli,
           no_ahli: data.noAhli || "-",
           no_telefon: data.telefon,
           alamat1: data.alamat || "-",

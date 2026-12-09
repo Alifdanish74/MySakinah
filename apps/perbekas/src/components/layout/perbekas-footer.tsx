@@ -27,8 +27,11 @@ export function PerbekasFooter() {
               height={30}
               className="mb-4 h-[30px] w-auto"
             />
-            <h2 className="text-lg font-bold">{BRAND.fullName}</h2>
-            <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/75">{BRAND.tagline}</p>
+            <h2 className="text-lg font-bold">{BRAND.tagline}</h2>
+            <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/75">
+              {BRAND.fullName} (PERBEKAS) &amp; Persatuan Bekas Penjawat Awam &amp;
+              Swasta Malaysia (PEJASMA)
+            </p>
           </div>
 
           <div className="flex flex-col gap-3 text-sm">
