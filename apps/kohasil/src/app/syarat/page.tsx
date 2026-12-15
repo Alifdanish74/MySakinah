@@ -17,8 +17,8 @@ const syaratPenyertaan: React.ReactNode[] = [
   "Untuk bukan ahli Kohasil: tambahan caj proses pentadbiran RM1 sebulan akan dikenakan pada pemotong gaji utama. Contoh: En Ali mendaftar pakej keluarga 20 sebulan dan pakej Individu 10 untuk Ibu. Jumlah potongan gaji adalah RM20 + RM10 + RM1 = RM31 sebulan.",
   "Tempoh perlindungan untuk peserta dewasa pakej Individu dan keluarga adalah sehingga tamat perkhidmatan / berhenti mencarum manakala untuk peserta tambahan / ibu bapa adalah bersama tempoh perkhidmatan peserta utama / berhenti mencarum / sehingga berumur 70 tahun.",
   "Tempoh perlindungan untuk anak-anak (dalam pakej keluarga sahaja) pula adalah pada ketika mereka berumur 1 tahun sehingga 17 tahun. Perlindungan adalah untuk anak-anak yang telah didaftarkan sahaja. (Penting : sila hubungi kami untuk mendaftar keahlian anak apabila mendapat anak baharu (Tertakluk kepada kuota jumlah anak setiap pakej keluarga)",
-  "Pendaftaran keahlian boleh dibuat pada setiap masa. Keahlian bermula setiap 01 @ 15hb yg terdekat dengan tarikh daftar (kedepan). Perlindungan bermula selepas 30 hari dari tarikh tersebut.",
-  "Dalam skim ini, Pihak Pengurusan Kohasil dan BJSB dilantik sebagai wakil untuk menguruskan tabung skim Khairat dan bantuan pengurusan jenazah lengkap 24 jam kepada para peserta yang berdaftar.",
+  "Jika pengesahan /penerimaan bayaran potongan gaji pada tarikh 05 - 10hb Jan, mula keahlian adalah 15hb Jan. Mula perlindungan pula adalah selepas 30 hari iaitu pada 15hb Feb.",
+  "Dalam skim ini, pihak pengurusan Kohasil dan BJSB dilantik sebagai wakil untuk menguruskan tabung skim bantuan pengurusan jenazah lengkap 24 jam kepada para peserta yang berdaftar.",
   <>
     Apabila keahlian diluluskan, ahli boleh menyemak kad keahlian digital di pautan rasmi{" "}
     <a
