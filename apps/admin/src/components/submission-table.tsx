@@ -77,6 +77,20 @@ function isKohasilPrimaryCategory(category: unknown): boolean {
   return ["AHLI", "BUKAN AHLI", "BUKAN_AHLI", "BUKAN ANGGOTA"].includes(normalized);
 }
 
+function isKohasilNonMemberCategory(category: unknown): boolean {
+  const normalized = String(category ?? "").trim().toUpperCase();
+  return ["BUKAN AHLI", "BUKAN_AHLI", "BUKAN ANGGOTA"].includes(normalized);
+}
+
+function csvField(value: unknown): string {
+  return `"${String(value ?? "").replace(/"/g, '""')}"`;
+}
+
+function csvTextField(value: unknown): string {
+  const text = String(value ?? "");
+  return text ? csvField(`="${text.replace(/"/g, '""')}"`) : csvField("");
+}
+
 // Al-Barzah specific columnsS
 const ALBARZAH_COLS = [
   { label: "MOHON", center: false },
@@ -779,6 +793,7 @@ export function SubmissionTable({ submissions, canEdit, onRefresh, moduleName, m
 
   function exportToCSV() {
     const headers = [
+      "No. Pendaftaran",
       "NO",
       "NAMA PEMOHON",
       "NO KP",
@@ -804,8 +819,12 @@ export function SubmissionTable({ submissions, canEdit, onRefresh, moduleName, m
       "TEMPOH MANFAAT",
     ];
 
+    let registrationCount = 0;
     const rows = filtered.map((s, index) => {
       const fd = s.form_data || {};
+      const memberNo = String(fd.no ?? "").trim();
+      const isPrimaryMember = !memberNo || memberNo === "1";
+      const registrationNumber = isPrimaryMember ? ++registrationCount : "";
       const no = fd.no || (index + 1).toString();
       const nama = fd.nama || s.submitted_by || "";
       const no_kp = fd.no_kp || fd.ic || fd.no_ic || "";
@@ -818,7 +837,13 @@ export function SubmissionTable({ submissions, canEdit, onRefresh, moduleName, m
       const status = s.status;
       const no_ahli = fd.no_ahli || "";
       const kohasilSalaryData = getKohasilSalaryDeductionData(fd);
-      const bukan_anggota = fd.bukan_anggota || (no_ahli ? "" : "BUKAN ANGGOTA");
+      const identity = isKohasil
+        ? isPrimaryMember
+          ? (isKohasilNonMemberCategory(kategori) ? "BUKAN ANGGOTA" : "ANGGOTA")
+          : ""
+        : isPrimaryMember
+          ? fd.bukan_anggota || (no_ahli ? "" : "BUKAN ANGGOTA")
+          : "";
       const no_telefon = fd.no_telefon || fd.telefon || fd.phone || "";
       const nama_waris = fd.namaWaris || fd.nama_waris || "";
       const telefon_waris = fd.telefonWaris || fd.telefon_waris || "";
@@ -834,40 +859,42 @@ export function SubmissionTable({ submissions, canEdit, onRefresh, moduleName, m
         ? (tkParts.length === 1 || !tkParts[1] ? `${tkParts[0]} - Hingga Tamat Perkhidmatan` : tk)
         : "";
       const tempoh_manfaat = s.tempoh_manfaat || "";
+      const memberDataFields = isKohasil
+        ? [
+            csvTextField(showKohasilMemberData ? kohasilSalaryData.noGaji : ""),
+            csvTextField(showKohasilMemberData ? no_ahli : ""),
+            csvField(showKohasilMemberData ? kohasilSalaryData.jabatanCawangan : ""),
+            csvTextField(showKohasilMemberData ? kohasilSalaryData.noAkaunBank : ""),
+            csvField(showKohasilMemberData ? kohasilSalaryData.namaBank : ""),
+          ]
+        : [csvTextField(no_ahli)];
 
       return {
         submissionId: s.id,
-        memberNo: String(fd.no ?? "").trim(),
+        memberNo,
         csv: [
+          registrationNumber,
           no,
-          `"${nama.replace(/"/g, '""')}"`,
-          `="${no_kp}"`,   // ="..." forces Excel to treat as text, prevents 9.00E+11 notation
-          `"${umur === "N/A" ? "" : umur}"`,
-          `"${kategori}"`,
-          `"${pakej}"`,
-          `"${utama.replace(/"/g, '""')}"`,
-          `"${tarikh_daftar}"`,
-          `"${status}"`,
-          ...(isKohasil
-            ? [
-                showKohasilMemberData ? kohasilSalaryData.noGaji : "",
-                showKohasilMemberData ? no_ahli : "",
-                showKohasilMemberData ? kohasilSalaryData.jabatanCawangan : "",
-                showKohasilMemberData ? kohasilSalaryData.noAkaunBank : "",
-                showKohasilMemberData ? kohasilSalaryData.namaBank : "",
-              ].map((value) => `"${value.replace(/"/g, '""')}"`)
-            : [`"${no_ahli.replace(/"/g, '""')}"`]),
-          `"${bukan_anggota}"`,
-          `"${no_telefon}"`,
-          `"${nama_waris.replace(/"/g, '""')}"`,
-          `"${telefon_waris}"`,
-          `"${hubungan_waris}"`,
-          `"${alamat1.replace(/"/g, '""')}"`,
-          `"${poskod}"`,
-          `"${negeri}"`,
-          `"${tarikh_keahlian}"`,
-          `"${tempoh_keahlian}"`,
-          `"${tempoh_manfaat}"`,
+          csvField(nama),
+          csvTextField(no_kp),
+          csvField(umur === "N/A" ? "" : umur),
+          csvField(kategori),
+          csvField(pakej),
+          csvField(utama),
+          csvField(tarikh_daftar),
+          csvField(status),
+          ...memberDataFields,
+          csvField(identity),
+          csvTextField(no_telefon),
+          csvField(nama_waris),
+          csvTextField(telefon_waris),
+          csvField(hubungan_waris),
+          csvField(alamat1),
+          csvTextField(poskod),
+          csvField(negeri),
+          csvField(tarikh_keahlian),
+          csvField(tempoh_keahlian),
+          csvField(tempoh_manfaat),
         ].join(","),
       };
     });
